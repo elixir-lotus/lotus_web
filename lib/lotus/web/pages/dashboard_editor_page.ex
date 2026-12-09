@@ -863,6 +863,16 @@ defmodule Lotus.Web.DashboardEditorPage do
     end
   end
 
+  # A drag across a chart over time sets its date range filter.
+  def handle_event("fude:brush", params, socket) do
+    %{dashboard: dashboard, filter_values: filter_values} = socket.assigns
+
+    case ChartFilters.brush(dashboard.cards, dashboard.filters, filter_values, params) do
+      {:ok, values} -> {:noreply, apply_filter_values(socket, values)}
+      :none -> {:noreply, socket}
+    end
+  end
+
   @impl Phoenix.LiveComponent
   def handle_event("filter_changed", %{"filter" => filter_values}, socket) do
     {:noreply, apply_filter_values(socket, FilterValues.normalize(filter_values))}

@@ -9,6 +9,9 @@ defmodule Lotus.Web.Dashboards.ChartFilters do
   A field sets the filter of its name, or the filter that sets a variable
   of its name in the card's query. Fude sends the mark's values by
   channel (`select` on its chart), as the data has them.
+
+  A drag across a time series (Fude's `brush: :select`) sets the date
+  range filter the card's query reads to the dragged range.
   """
 
   alias Lotus.Web.Dashboards.FilterConnections
@@ -113,6 +116,60 @@ defmodule Lotus.Web.Dashboards.ChartFilters do
 
   defp channels(%{"chart_type" => "map"} = c), do: [{"region", c["x_field"]}]
   defp channels(_config), do: []
+
+  # Charts over time whose x axis a drag can choose a range of.
+  @brush_types ~w(line area bar combo)
+
+  @doc """
+  The date range filter a drag across a card's chart sets: the first one
+  the card's query reads. `nil` for a chart that is not over time, or a
+  card that reads no date range.
+  """
+  @spec brush_target(map(), [map()]) :: map() | nil
+  def brush_target(
+        %{card_type: :query, visualization_config: %{"chart_type" => type}} = card,
+        filters
+      )
+      when type in @brush_types do
+    Enum.find(filters, fn filter ->
+      filter.filter_type == :date_range and
+        FilterConnections.entries(card.filter_mappings, filter) != []
+    end)
+  end
+
+  def brush_target(_card, _filters), do: nil
+
+  @doc """
+  The filter values after a drag across the chart of one of `cards`:
+  Fude's `"fude:brush"` params, with the chart's id (`chart-<card id>`)
+  and the range's `from` and `to`. The card's date range filter takes the
+  range, as its picker's fixed dates (`"2026-03-01,2026-05-31"`). `:none`
+  when the drag sets no filter.
+  """
+  @spec brush([map()], [map()], map(), map()) :: {:ok, map()} | :none
+  def brush(cards, filters, filter_values, %{"id" => "chart-" <> id} = params) do
+    with %{} = card <- Enum.find(cards, &(to_string(&1.id) == id)),
+         %{} = filter <- brush_target(card, filters),
+         {%Date{} = from, %Date{} = to} <- range(params) do
+      {:ok, Map.put(filter_values, filter.name, "#{from},#{to}")}
+    else
+      _ -> :none
+    end
+  end
+
+  def brush(_cards, _filters, _filter_values, _params), do: :none
+
+  # The range as dates: a time of a day is its day.
+  defp range(params) do
+    {from, to} = Fude.Live.brush_range(params)
+    {day(from), day(to)}
+  rescue
+    ArgumentError -> :none
+  end
+
+  defp day(%Date{} = date), do: date
+  defp day(%DateTime{} = time), do: DateTime.to_date(time)
+  defp day(_value), do: nil
 
   defp target(card, filters, field) do
     key = String.downcase(field)

@@ -38,6 +38,7 @@ defmodule Lotus.Web.Dashboards.CardGridComponent do
           values={Map.get(assigns, :values, %{})}
           connecting={Map.get(assigns, :connecting)}
           click_filters={click_filters(assigns, card)}
+          brush_filter={brush_filter(assigns, card)}
           query_vars={query_vars(assigns, card)}
           tabs={Map.get(assigns, :tabs, [])}
           tab={Map.get(assigns, :tab)}
@@ -69,8 +70,17 @@ defmodule Lotus.Web.Dashboards.CardGridComponent do
 
   # Out of edit mode, a click on a chart filters the dashboard by its mark.
   defp click_filters(assigns, card) do
-    if Map.get(assigns, :can_manage, not Map.get(assigns, :public, false)),
+    if managing?(assigns),
       do: %{},
       else: ChartFilters.targets(card, Map.get(assigns, :filters, []))
   end
+
+  # And a drag across a chart over time sets its date range filter.
+  defp brush_filter(assigns, card) do
+    if managing?(assigns),
+      do: nil,
+      else: ChartFilters.brush_target(card, Map.get(assigns, :filters, []))
+  end
+
+  defp managing?(assigns), do: Map.get(assigns, :can_manage, not Map.get(assigns, :public, false))
 end

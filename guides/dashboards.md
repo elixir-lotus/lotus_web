@@ -265,6 +265,19 @@ In the dashboard editor, a source query runs with the `:context` and `:scope` of
 
 Deleting the source query makes the filter use its static options again. Deleting the parent filter removes the dependency.
 
+### Filtering From a Chart
+
+Out of edit mode, a dashboard's charts set its filters:
+
+- **A click on a mark** sets the filter of its field: the bar of a region sets the Region filter, and a click on the same bar again clears it. A field sets the filter of its name, or the filter that sets a variable of its name in the card's query.
+- **A drag across a chart over time** (a line, area, bar or combo chart) sets the date range filter its query reads to the range dragged, from its first day to its last. On a phone, it starts with a long press; on the keyboard, Shift and the arrows choose a range and Enter sets it. **Clear range**, a double click or Escape clears the shading. The filter keeps its value until it changes.
+
+A chart that is not connected to a date range filter can zoom instead: turn on **Zoom with a drag** in its options.
+
+### Charts Hover Together
+
+Hovering a day, a month or a category on one chart shows it on the dashboard's other charts too: a line or an area draws its crosshair there with each line's value, and a bar chart brings those bars forward. The tooltip shows only on the chart hovered. Times match within the coarser of the two charts' units: a day in March is March on a chart of months.
+
 ### Shareable Filter URLs
 
 Filter values are reflected in the URL as query parameters. For example:

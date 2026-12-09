@@ -46,6 +46,7 @@ defmodule Lotus.Web.Dashboards.CardComponent do
         folded: layout_value(assigns.card.layout || %{}, :folded, false) == true,
         connecting: can_manage && Map.get(assigns, :connecting),
         click_filters: Map.get(assigns, :click_filters, %{}),
+        brush_filter: Map.get(assigns, :brush_filter),
         query_vars: Map.get(assigns, :query_vars, %{})
       )
 
@@ -149,6 +150,7 @@ defmodule Lotus.Web.Dashboards.CardComponent do
               error={@error}
               running={@running}
               click_filters={@click_filters}
+              brush_filter={@brush_filter}
               values={@values}
               row_actions={Lotus.Web.Pro.row_actions(@card, Map.get(assigns, :pro_info, %{}))}
               parent={@parent}
@@ -590,6 +592,8 @@ defmodule Lotus.Web.Dashboards.CardComponent do
             export={@downloads}
             select={@click_filters != %{} && "chart_select"}
             selected={ChartFilters.selected(@click_filters, @values)}
+            brush={@brush_filter && :select}
+            link="lotus-dashboard"
             phx-target={@parent}
             title={click_hint(@click_filters)}
             class="lotus-card-chart"
