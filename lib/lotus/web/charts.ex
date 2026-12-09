@@ -13,7 +13,9 @@ defmodule Lotus.Web.Charts do
       %{
         "chart_type" => "bar" | "horizontal_bar" | "line" | "area" | "combo" | "scatter" |
                         "bubble" | "histogram" | "heatmap" | "pie" | "donut" | "funnel" |
-                        "waterfall" | "kpi" | "trend" | "gauge" | "progress" | "sparkline",
+                        "waterfall" | "kpi" | "trend" | "gauge" | "progress" | "sparkline" |
+                        "timeline" | "candlestick" | "boxplot" | "treemap" | "radar" |
+                        "radial_bar",
         "x_field" => "column_name",
         "y_field" => "column_name",
         "series_field" => "column_name" | nil,
@@ -28,6 +30,11 @@ defmodule Lotus.Web.Charts do
         "comparison_field" => "column_name" (trend),
         "min_value" => number, "max_value" => number (gauge),
         "goal_value" => number (progress),
+        "x2_field" => "column_name" (timeline: the end; x_field the start, y_field the task),
+        "open_field", "high_field", "low_field", "close_field" => "column_name"
+          (candlestick; x_field the day),
+        "max_value" => number (radial_bar: a full ring, 100 unless given),
+        "outliers" => boolean (boxplot, default: true),
 
         # How the chart looks (all optional; see option_keys/0):
         "number_format" => "number" | "integer" | "compact" | "percent" | "currency",
@@ -69,7 +76,7 @@ defmodule Lotus.Web.Charts do
   use Phoenix.Component
   use Gettext, backend: Lotus.Web.Gettext
 
-  @chart_type_ids ~w(bar horizontal_bar line area combo scatter bubble histogram heatmap pie donut funnel waterfall map bubble_map kpi trend gauge progress sparkline)
+  @chart_type_ids ~w(bar horizontal_bar line area combo timeline candlestick scatter bubble histogram heatmap boxplot pie donut treemap funnel waterfall radar radial_bar map bubble_map kpi trend gauge progress sparkline)
 
   @doc "Returns the ordered list of chart type ID strings."
   def chart_type_ids, do: @chart_type_ids
@@ -78,8 +85,10 @@ defmodule Lotus.Web.Charts do
   def chart_type_groups do
     [
       {gettext("Charts"), ~w(bar horizontal_bar line area combo)},
-      {gettext("Distribution"), ~w(scatter bubble histogram heatmap)},
-      {gettext("Part of whole"), ~w(pie donut funnel waterfall)},
+      {gettext("Time"), ~w(timeline candlestick)},
+      {gettext("Distribution"), ~w(scatter bubble histogram heatmap boxplot)},
+      {gettext("Part of whole"), ~w(pie donut treemap funnel waterfall)},
+      {gettext("Radial"), ~w(radar radial_bar)},
       {gettext("Maps"), ~w(map bubble_map)},
       {gettext("Single value"), ~w(kpi trend gauge progress sparkline)}
     ]
@@ -106,6 +115,12 @@ defmodule Lotus.Web.Charts do
   def chart_type_label("gauge"), do: gettext("Gauge")
   def chart_type_label("progress"), do: gettext("Progress Bar")
   def chart_type_label("sparkline"), do: gettext("Sparkline")
+  def chart_type_label("timeline"), do: gettext("Timeline")
+  def chart_type_label("candlestick"), do: gettext("Candlestick")
+  def chart_type_label("boxplot"), do: gettext("Box Plot")
+  def chart_type_label("treemap"), do: gettext("Treemap")
+  def chart_type_label("radar"), do: gettext("Radar")
+  def chart_type_label("radial_bar"), do: gettext("Radial Bars")
   def chart_type_label(_), do: gettext("Chart")
 
   @doc """
@@ -125,6 +140,10 @@ defmodule Lotus.Web.Charts do
       when is_binary(xf) and xf != "",
       do: true
 
+  def valid_config?(%{"chart_type" => type} = config) when type in ~w(timeline candlestick) do
+    type |> slots() |> Enum.filter(& &1.required) |> Enum.all?(&filled?(config, &1.key))
+  end
+
   def valid_config?(config) when is_map(config) do
     Map.has_key?(config, "chart_type") &&
       Map.has_key?(config, "x_field") && config["x_field"] != "" &&
@@ -132,6 +151,73 @@ defmodule Lotus.Web.Charts do
   end
 
   def valid_config?(_), do: false
+
+  defp filled?(config, key), do: is_binary(config[key]) and config[key] != ""
+
+  @doc """
+  The fields of the chart types that read other columns than an x and a y
+  (or that name them otherwise), for the settings to offer: each with its
+  config key, its label, whether the chart needs it, and a hint. A slot of
+  `kind: :number` is a number typed in, not a column. Other types: `[]`.
+  """
+  @spec slots(String.t() | nil) :: [map()]
+  def slots("timeline") do
+    [
+      slot("y_field", gettext("Task Field"), true, gettext("A bar for each task")),
+      slot("x_field", gettext("Start Field"), true, gettext("A date, a time or a number")),
+      slot("x2_field", gettext("End Field"), true, nil),
+      slot("series_field", gettext("Color/Series Field"), false, nil)
+    ]
+  end
+
+  def slots("candlestick") do
+    [
+      slot("x_field", gettext("Date Field"), true, gettext("A candle for each day")),
+      slot("open_field", gettext("Open Field"), true, nil),
+      slot("high_field", gettext("High Field"), true, nil),
+      slot("low_field", gettext("Low Field"), true, nil),
+      slot("close_field", gettext("Close Field"), true, nil)
+    ]
+  end
+
+  def slots("boxplot") do
+    [
+      slot("x_field", gettext("Category Field"), true, gettext("A box for each category")),
+      slot("y_field", gettext("Value Field"), true, gettext("The numbers of each category"))
+    ]
+  end
+
+  def slots("treemap") do
+    [
+      slot("x_field", gettext("Name Field"), true, gettext("A tile for each name")),
+      slot("y_field", gettext("Value Field"), true, gettext("Sizes each tile")),
+      slot("series_field", gettext("Group Field"), false, gettext("Keeps its tiles together"))
+    ]
+  end
+
+  def slots("radar") do
+    [
+      slot("x_field", gettext("Spoke Field"), true, gettext("A spoke for each category")),
+      slot("y_field", gettext("Value Field"), true, nil),
+      slot("series_field", gettext("Color/Series Field"), false, gettext("A shape for each"))
+    ]
+  end
+
+  def slots("radial_bar") do
+    [
+      slot("x_field", gettext("Category Field"), true, gettext("A ring for each category")),
+      slot("y_field", gettext("Value Field"), true, nil),
+      %{
+        slot("max_value", gettext("Full Ring"), false, gettext("100 unless given"))
+        | kind: :number
+      }
+    ]
+  end
+
+  def slots(_type), do: []
+
+  defp slot(key, label, required, hint),
+    do: %{key: key, label: label, required: required, hint: hint, kind: :column}
 
   @doc """
   Builds the appropriate config map for a given chart type, picking only the
@@ -184,6 +270,10 @@ defmodule Lotus.Web.Charts do
   defp fields("combo"), do: ~w(x_field y_field y2_field series_field y2_axis_title)
   defp fields("map"), do: ~w(x_field y_field map)
   defp fields("bubble_map"), do: ~w(x_field y_field series_field map)
+
+  defp fields(type) when type in ~w(timeline candlestick boxplot treemap radar radial_bar),
+    do: Enum.map(slots(type), & &1.key)
+
   defp fields(_), do: ~w(x_field y_field series_field)
 
   @words ~w(subtitle source)
@@ -274,6 +364,18 @@ defmodule Lotus.Web.Charts do
     do: @format ++ ~w(funnel_colors funnel_labels) ++ @words ++ @motion ++ @table
 
   def option_keys("waterfall"), do: @format ++ @words ++ @motion ++ @table
+
+  def option_keys("timeline"), do: @series_scheme ++ @tooltip ++ @words ++ @motion ++ @table
+  def option_keys("candlestick"), do: @format ++ @words ++ @motion ++ @table
+
+  def option_keys("boxplot"),
+    do: @format ++ ["outliers"] ++ @tooltip ++ @reference ++ @words ++ @motion ++ @table
+
+  def option_keys("treemap"),
+    do: @format ++ @series_scheme ++ @tooltip ++ @words ++ @motion ++ @table
+
+  def option_keys(type) when type in ~w(radar radial_bar),
+    do: @format ++ @series_scheme ++ @tooltip ++ @words ++ @motion ++ @table
 
   def option_keys(type) when type in ~w(kpi trend gauge progress), do: @format ++ @words
   def option_keys(_type), do: []
@@ -512,6 +614,62 @@ defmodule Lotus.Web.Charts do
     Fude.waterfall(data, [x: axis(c, "x_field", :x), y: y] ++ words(c))
   end
 
+  # A bar for each task (y_field) from its start (x_field) to its end.
+  defp build("timeline", data, c) do
+    Fude.timeline(
+      data,
+      [y: [field: c["y_field"], title: false], x: [field: c["x_field"], title: false]] ++
+        [x2: c["x2_field"]] ++ color(c, c["series_field"]) ++ tooltip(c) ++ words(c)
+    )
+  end
+
+  defp build("candlestick", data, c) do
+    prices =
+      for key <- ~w(open high low close)a,
+          do: {key, measure(c, c["#{key}_field"])}
+
+    Fude.candlestick(data, [x: [field: c["x_field"], title: false]] ++ prices ++ words(c))
+  end
+
+  defp build("boxplot", data, c) do
+    outliers = if on?(c["outliers"], true), do: [], else: [outliers: false]
+    y = axis(c, "y_field", :y) ++ format(c, "number_format")
+
+    Fude.boxplot(
+      data,
+      [x: axis(c, "x_field", :x), y: y] ++ outliers ++ tooltip(c) ++ words(c)
+    )
+  end
+
+  defp build("treemap", data, c) do
+    Fude.treemap(
+      data,
+      [name: c["x_field"], value: measure(c, c["y_field"])] ++
+        color(c, c["series_field"]) ++ tooltip(c) ++ words(c)
+    )
+  end
+
+  defp build("radar", data, c) do
+    Fude.radar(
+      data,
+      [x: c["x_field"], y: measure(c, c["y_field"])] ++
+        color(c, c["series_field"]) ++ tooltip(c) ++ words(c)
+    )
+  end
+
+  defp build("radial_bar", data, c) do
+    max =
+      case number(c["max_value"], nil) do
+        nil -> []
+        max -> [max: max]
+      end
+
+    Fude.radial_bar(
+      data,
+      [x: c["x_field"], y: measure(c, c["y_field"])] ++ max ++ tooltip(c) ++ words(c)
+    )
+  end
+
   # A line, or an area under it; a dot on its last value or on its extremes
   # too; and its last value written at its end.
   defp build("sparkline", data, c) do
@@ -588,7 +746,7 @@ defmodule Lotus.Web.Charts do
   # -- Options -----------------------------------------------------------------
 
   # A line across the chart at a value of y, with its words: a goal, a limit.
-  @reference_types ~w(bar horizontal_bar line area scatter bubble combo)
+  @reference_types ~w(bar horizontal_bar line area scatter bubble combo boxplot)
 
   defp reference(chart, type, c) when type in @reference_types do
     case number(c["reference_value"], nil) do

@@ -118,10 +118,13 @@ defmodule Lotus.Web.Dashboards.Sketch do
   defp kind(%{card_type: :query, visualization_config: %{"chart_type" => type}}), do: chart(type)
   defp kind(_card), do: :table
 
-  defp chart(type) when type in ~w(bar horizontal_bar combo histogram waterfall funnel), do: :bar
+  defp chart(type)
+       when type in ~w(bar horizontal_bar combo histogram waterfall funnel boxplot timeline candlestick),
+       do: :bar
+
   defp chart(type) when type in ~w(line sparkline), do: :line
   defp chart("area"), do: :area
-  defp chart(type) when type in ~w(pie donut), do: :pie
+  defp chart(type) when type in ~w(pie donut radar radial_bar treemap), do: :pie
   defp chart(type) when type in ~w(kpi trend gauge progress), do: :kpi
   defp chart(type) when type in ~w(map bubble_map), do: :map
   defp chart(type) when type in ~w(scatter bubble), do: :dots

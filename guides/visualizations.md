@@ -6,7 +6,7 @@ LotusWeb includes built-in charting capabilities to visualize your query results
 
 After running a query, you can switch between table and chart views to visualize your data:
 
-- **20 chart types** across five categories — Charts, Distribution, Part of whole, Maps, and Single value
+- **26 chart types** across seven categories — Charts, Time, Distribution, Part of whole, Radial, Maps, and Single value
 - **Flexible configuration** - Configure axes, grouping fields, and type-specific options
 - **Dark mode support** - Charts automatically adapt to your theme
 - **Interactive** - Hover a mark for its values (a line or area shows every series at that point), hover a legend entry to bring its series forward, move through the marks with the arrow keys, and read the chart's data as a table
@@ -18,7 +18,7 @@ Charts are built from a result's columns and rows, so they work with any data so
 
 ## Chart Types
 
-Chart types are organized into five categories in the settings panel.
+Chart types are organized into seven categories in the settings panel.
 
 ### Charts
 
@@ -87,6 +87,33 @@ ORDER BY date;
 ```
 Set X-Axis to `date`, Y-Axis to `order_count`, and Y2 Field to `revenue`.
 
+### Time
+
+#### Timeline
+
+A bar for each task from its start to its end: a project plan, jobs, deploys, on-call shifts. The axis is of dates and times, or of numbers (laps, minutes). The tooltip gives each span and how many days it is.
+
+**Config:** Task Field, Start Field, End Field, optional Color/Series Field.
+
+```sql
+SELECT name AS task, started_at, finished_at, team
+FROM projects
+ORDER BY started_at;
+```
+
+#### Candlestick
+
+A candle for each day: a body from its open to its close, green when it closed higher and red when lower, and a wick from its low to its high. Days without all four prices are left out.
+
+**Config:** Date Field, Open Field, High Field, Low Field, Close Field.
+
+```sql
+SELECT day, open, high, low, close
+FROM daily_prices
+WHERE symbol = 'ACME'
+ORDER BY day;
+```
+
 ### Distribution
 
 #### Scatter Plot
@@ -136,6 +163,18 @@ FROM activity_log
 GROUP BY day_of_week, hour_of_day;
 ```
 
+#### Box Plot
+
+The spread of a number in each category: its quartiles and median as a box, whiskers to the furthest values within 1.5 times the box, and the values beyond them as points (*Show outliers* turns them off). Give it the rows as they are; Fude works out the numbers.
+
+**Config:** Category Field, Value Field.
+
+```sql
+SELECT region, delivered_on - ordered_on AS days_to_deliver
+FROM orders
+WHERE delivered_on IS NOT NULL;
+```
+
 ### Part of whole
 
 #### Pie Chart
@@ -155,6 +194,19 @@ GROUP BY status;
 Same as the pie chart but with a hollow center. Uses the same configuration.
 
 **Config:** X-Axis Field (category), Y-Axis Field (value).
+
+#### Treemap
+
+Tiles as large as their values, each as near to square as it can be. A Group Field keeps its tiles together, with a legend. Better than a pie for many categories.
+
+**Config:** Name Field, Value Field, optional Group Field.
+
+```sql
+SELECT city, country, population
+FROM cities
+ORDER BY population DESC
+LIMIT 50;
+```
 
 #### Funnel Chart
 
@@ -178,6 +230,32 @@ Stepped bar chart showing how an initial value is affected by a series of positi
 SELECT category, amount
 FROM budget_changes
 ORDER BY display_order;
+```
+
+### Radial
+
+Both are harder to read than bars: a radar's shape changes with the order of its spokes, and an outer ring looks larger than an inner ring of the same value. Use them for a few series and few categories; bars compare more exactly.
+
+#### Radar
+
+A spoke for each category, from zero at the center, and a shape for each series.
+
+**Config:** Spoke Field, Value Field, optional Color/Series Field.
+
+```sql
+SELECT measure, product, score
+FROM product_reviews;
+```
+
+#### Radial Bars
+
+A ring for each category, its arc as long as its value of a full ring (100 unless given, or the largest value when it is over 100).
+
+**Config:** Category Field, Value Field, optional Full Ring.
+
+```sql
+SELECT channel, ROUND(100.0 * done / goal) AS percent_done
+FROM channel_goals;
 ```
 
 ### Maps
@@ -353,13 +431,14 @@ Under the fields, both the query editor's settings and a dashboard card's settin
 | **Decimals** | All | How many decimals the values write (0 to 3), with their format or alone: *Exact* with 0 decimals reads 6,893,914. |
 | **Line's format** | Combo | The format of the line, on the right axis. |
 | **Show values** | Bar, horizontal bar, pie, donut, heatmap, line, area | Writes the values on the marks: at the ends of the bars, a stack's total and its segments, each slice's share, each cell's value. On by default, where the values fit. On a line or an area it writes the last value, and is off by default. |
+| **Show outliers** | Box plot | The values beyond the whiskers, as points. On by default. |
 | **Series** | Bar, horizontal bar, area (with a series field) | *Stacked*, *Side by side* (*Overlapping* for areas), or *Stacked to 100%*, each series as its share. |
 | **Order** | Bar, horizontal bar | The bars as the query returns them, largest or smallest first, or by name. |
 | **Smooth lines** | Line, area, combo, sparkline | Curves through the points instead of straight segments. |
 | **Start the axis at zero** | Line, scatter, bubble, combo (each axis) | By default these axes fit the data, so that a change reads clearly; from zero, they show sizes against nothing. Bars and areas always start at zero. |
-| **Reference line** | Bar, horizontal bar, line, area, scatter, bubble, combo | A dashed line across the chart at a value, with a label: a goal, a limit, an average. |
+| **Reference line** | Bar, horizontal bar, line, area, scatter, bubble, combo, box plot | A dashed line across the chart at a value, with a label: a goal, a limit, an average. |
 | **Small multiples** | Bar, horizontal bar, line, area, scatter, bubble | The chart once for each value of a field, side by side on the same scales, in as many columns as you choose. Clearer than one chart of many series. |
-| **Colors** | Bar, horizontal bar, line, area, scatter, bubble, pie, donut, histogram | The series' colors: Fude's own, or *Colorblind-safe* (Okabe–Ito), told apart with the common colour vision deficiencies. |
+| **Colors** | Bar, horizontal bar, line, area, scatter, bubble, pie, donut, histogram, timeline, treemap, radar, radial bars | The series' colors: Fude's own, or *Colorblind-safe* (Okabe–Ito), told apart with the common colour vision deficiencies. |
 | **Colors** | Heatmap, map | The value's colors: a ramp (blue, green, orange, purple, gray, viridis), or one that diverges from red to blue or red to green through a neutral at a value you choose (0 unless given), for changes and differences. |
 | **Stages** | Funnel | One color, a color for each stage, or each stage lighter than the one before; and the values beside the bars, in them, or none. |
 | **Sparkline** | Sparkline | A fill under the line, dots on the last value or on the last, lowest and highest, and the last value written at the end of the line. |
