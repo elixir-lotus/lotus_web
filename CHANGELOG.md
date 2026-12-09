@@ -678,6 +678,10 @@
 
 ### Fixed
 
+- **The schema browser printed each count twice.** Its header read "3 3
+  schemas", "11 11 tables" and "21 21 columns": the template printed the
+  count it bound before the label. It now prints only the label.
+
 - **A value chosen right after saving a new query was lost.** The dashboard
   holds the query editor's state as of the last navigation (saving one), and
   rendered the editor with it again when the "Query saved" flash cleared, so

@@ -103,14 +103,14 @@ defmodule Lotus.Web.Queries.SchemaExplorerComponent do
             <%= if @current_db_info && @current_db_info.supports_schemas do %>
               <div class="flex items-center">
                 <Icons.layers class="h-3 w-3 mr-1" />
-                <%= schema_count = SourcesMap.get_schema_count(@current_db_info) %>
-                <%= ngettext("%{count} schema", "%{count} schemas", schema_count, count: schema_count) %>
+                <%= schema_count_label(SourcesMap.get_schema_count(@current_db_info)) %>
               </div>
             <% end %>
             <div class="flex items-center">
               <Icons.tables class="h-3 w-3 mr-1" />
-              <%= table_count = if(@current_db_info, do: SourcesMap.get_table_count(@current_db_info), else: 0) %>
-              <%= ngettext("%{count} table", "%{count} tables", table_count, count: table_count) %>
+              <%= table_count_label(
+                if(@current_db_info, do: SourcesMap.get_table_count(@current_db_info), else: 0)
+              ) %>
             </div>
             <button
               :if={SchemaDiagram.supported?(@current_db_info)}
@@ -142,8 +142,7 @@ defmodule Lotus.Web.Queries.SchemaExplorerComponent do
             <% end %>
             <div class="flex items-center">
               <Icons.tables class="h-3 w-3 mr-1" />
-              <%= column_count = length(@columns) %>
-              <%= ngettext("%{count} column", "%{count} columns", column_count, count: column_count) %>
+              <%= column_count_label(length(@columns)) %>
             </div>
           </div>
         <% end %>
@@ -465,4 +464,13 @@ defmodule Lotus.Web.Queries.SchemaExplorerComponent do
   def hide(socket) do
     assign(socket, visible: false)
   end
+
+  defp schema_count_label(count),
+    do: ngettext("%{count} schema", "%{count} schemas", count, count: count)
+
+  defp table_count_label(count),
+    do: ngettext("%{count} table", "%{count} tables", count, count: count)
+
+  defp column_count_label(count),
+    do: ngettext("%{count} column", "%{count} columns", count, count: count)
 end
