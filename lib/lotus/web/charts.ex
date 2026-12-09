@@ -37,7 +37,12 @@ defmodule Lotus.Web.Charts do
         "outliers" => boolean (boxplot, default: true),
 
         # How the chart looks (all optional; see option_keys/0):
-        "number_format" => "number" | "integer" | "compact" | "percent" | "currency",
+        "number_format" => "number" | "integer" | "compact" | "percent" | "currency" |
+                           "bytes" | "decimal_bytes",
+        "suffix" => "/s" (words after every value, up to 16 characters),
+        "highlight" => "Online, Retail" (the series that keep their colors),
+        "connect" => boolean (scatter, bubble: join the points of each category),
+        "series_labels" => boolean (stacked bars: each segment's series name in it),
         "currency" => "USD" (with "currency"),
         "y2_number_format" => ... (combo: the line's),
         "y_axis_zero" => boolean, "y2_axis_zero" => boolean,
@@ -268,7 +273,7 @@ defmodule Lotus.Web.Charts do
   defp fields("histogram"), do: ~w(x_field bin_count series_field)
   defp fields("bubble"), do: ~w(x_field y_field series_field size_field)
   defp fields("combo"), do: ~w(x_field y_field y2_field series_field y2_axis_title)
-  defp fields("map"), do: ~w(x_field y_field map)
+  defp fields("map"), do: ~w(x_field y_field series_field map)
   defp fields("bubble_map"), do: ~w(x_field y_field series_field map)
 
   defp fields(type) when type in ~w(timeline candlestick boxplot treemap radar radial_bar),
@@ -277,8 +282,9 @@ defmodule Lotus.Web.Charts do
   defp fields(_), do: ~w(x_field y_field series_field)
 
   @words ~w(subtitle source)
-  @format ~w(number_format currency decimals)
+  @format ~w(number_format currency decimals suffix)
   @series_scheme ["color_scheme"]
+  @highlight ["highlight"]
   @value_scheme ~w(color_scheme scheme_mid)
   @reference ~w(reference_value reference_label)
   @facet ~w(facet_field facet_columns)
@@ -294,22 +300,24 @@ defmodule Lotus.Web.Charts do
   The settings offer these, and `build_config/1` keeps them.
 
       iex> Lotus.Web.Charts.option_keys("pie")
-      ["number_format", "currency", "decimals", "show_values", "color_scheme", "tooltip_fields", "subtitle", "source", "animate", "data_table"]
+      ["number_format", "currency", "decimals", "suffix", "show_values", "color_scheme", "tooltip_fields", "subtitle", "source", "animate", "data_table"]
   """
   @spec option_keys(String.t() | nil) :: [String.t()]
   def option_keys("bar"),
     do:
       @format ++
-        ~w(show_values stack sort) ++
+        ~w(show_values series_labels stack sort) ++
         @series_scheme ++
+        @highlight ++
         @tooltip ++
         @tooltip_adds ++ @marks ++ @reference ++ @band ++ @facet ++ @words ++ @motion ++ @table
 
   def option_keys("horizontal_bar"),
     do:
       @format ++
-        ~w(show_values stack sort) ++
+        ~w(show_values series_labels stack sort) ++
         @series_scheme ++
+        @highlight ++
         @tooltip ++ @tooltip_adds ++ @reference ++ @facet ++ @words ++ @motion ++ @table
 
   def option_keys("line"),
@@ -317,6 +325,7 @@ defmodule Lotus.Web.Charts do
       @format ++
         ~w(show_values y_axis_zero smooth) ++
         @series_scheme ++
+        @highlight ++
         @tooltip ++
         @tooltip_adds ++ @marks ++ @reference ++ @band ++ @facet ++ @words ++ @motion ++ @table
 
@@ -326,14 +335,16 @@ defmodule Lotus.Web.Charts do
       @format ++
         ~w(show_values stack smooth) ++
         @series_scheme ++
+        @highlight ++
         @tooltip ++
         @tooltip_adds ++ @marks ++ @reference ++ @band ++ @facet ++ @words ++ @motion ++ @table
 
   def option_keys(type) when type in ~w(scatter bubble),
     do:
       @format ++
-        ["y_axis_zero"] ++
-        @series_scheme ++ @tooltip ++ @reference ++ @band ++ @facet ++ @words ++ @motion ++ @table
+        ~w(y_axis_zero connect show_values) ++
+        @series_scheme ++
+        @highlight ++ @tooltip ++ @reference ++ @band ++ @facet ++ @words ++ @motion ++ @table
 
   def option_keys("combo"),
     do:
@@ -524,13 +535,13 @@ defmodule Lotus.Web.Charts do
   end
 
   defp build("scatter", data, c),
-    do: Fude.scatter(data, cartesian(c) ++ size(c) ++ tooltip(c) ++ words(c))
+    do: Fude.scatter(data, dots(data, c) ++ size(c) ++ joined(c) ++ tooltip(c) ++ words(c))
 
   # A bubble without a size field is a scatter: the size is what makes it one.
   defp build("bubble", data, c) do
     case size(c) do
-      [] -> Fude.scatter(data, cartesian(c) ++ tooltip(c) ++ words(c))
-      size -> Fude.bubble(data, cartesian(c) ++ size ++ tooltip(c) ++ words(c))
+      [] -> Fude.scatter(data, dots(data, c) ++ joined(c) ++ tooltip(c) ++ words(c))
+      size -> Fude.bubble(data, dots(data, c) ++ size ++ joined(c) ++ tooltip(c) ++ words(c))
     end
   end
 
@@ -566,14 +577,18 @@ defmodule Lotus.Web.Charts do
 
   # A region of the map for each row, by its code or name (x_field), colored
   # by its value (y_field).
+  # With a color field (a category: a party, a leader), each region is in
+  # its category's color, shaded by the value: lighter as it is less.
   defp build("map", data, c) do
+    colors =
+      case present(c["series_field"]) do
+        nil -> [color: measure(c, c["y_field"]) ++ value_scheme(c)]
+        _field -> color(c, c["series_field"]) ++ [shade: measure(c, c["y_field"])]
+      end
+
     Fude.choropleth(
       data,
-      [
-        region: c["x_field"],
-        color: measure(c, c["y_field"]) ++ value_scheme(c),
-        map: map_name(c)
-      ] ++ tooltip(c) ++ words(c)
+      [region: c["x_field"], map: map_name(c)] ++ colors ++ tooltip(c) ++ words(c)
     )
   end
 
@@ -935,7 +950,17 @@ defmodule Lotus.Web.Charts do
 
   # On by default: Fude's own labels, those that fit. Turned on where they
   # are off by default (lines and areas): the last value.
-  defp labels(c) do
+  defp labels(%{"chart_type" => type} = c) when type in ~w(bar horizontal_bar) do
+    stacked? = present(c["series_field"]) != nil and c["stack"] != "grouped"
+
+    if on?(c["series_labels"], false) and stacked?,
+      do: [labels: :series],
+      else: values(c)
+  end
+
+  defp labels(c), do: values(c)
+
+  defp values(c) do
     default = show_values_default?(c["chart_type"])
 
     case {on?(c["show_values"], default), default} do
@@ -944,12 +969,30 @@ defmodule Lotus.Web.Charts do
     end
   end
 
+  # A scatter's points joined in each category (dumbbells), and their values.
+  defp joined(c) do
+    connect = if on?(c["connect"], false), do: [connect: true], else: []
+    connect ++ labels(c)
+  end
+
   defp curve(c), do: if(on?(c["smooth"], false), do: [curve: :monotone], else: [])
 
   # The measure's format, from the config: Fude's own when there is none.
   # The decimals go with the values' format (not the combo line's).
-  defp format(c, "number_format" = key), do: base_format(c, key) ++ digits(c["decimals"])
+  defp format(c, "number_format" = key),
+    do: base_format(c, key) ++ digits(c["decimals"]) ++ suffix(c["suffix"])
+
   defp format(c, key), do: base_format(c, key)
+
+  # Words after every value; Fude takes up to 16 characters.
+  defp suffix(value) when is_binary(value) do
+    case String.trim(value) do
+      "" -> []
+      text -> [suffix: String.slice(text, 0, 16)]
+    end
+  end
+
+  defp suffix(_value), do: []
 
   defp digits(value) do
     case number(value, nil) do
@@ -975,6 +1018,12 @@ defmodule Lotus.Web.Charts do
       "currency" ->
         currency(c["currency"])
 
+      "bytes" ->
+        [format: :bytes]
+
+      "decimal_bytes" ->
+        [format: :decimal_bytes]
+
       _ ->
         []
     end
@@ -999,6 +1048,25 @@ defmodule Lotus.Web.Charts do
   defp cartesian(c) do
     y = axis(c, "y_field", :y) ++ format(c, "number_format") ++ zero(c, "y_axis_zero")
     [x: axis(c, "x_field", :x), y: y] ++ color(c, c["series_field"])
+  end
+
+  # A scatter's axes. With a category on y (dumbbells: a row for each), the
+  # numbers are on x, and the measure's format goes there.
+  defp dots(data, c) do
+    if text?(data, c["y_field"]) do
+      x = axis(c, "x_field", :x) ++ format(c, "number_format")
+      y = axis(c, "y_field", :y)
+      [x: x, y: y] ++ color(c, c["series_field"])
+    else
+      cartesian(c)
+    end
+  end
+
+  defp text?(%{columns: columns, rows: rows}, field) do
+    case Enum.find_index(columns, &(&1 == field)) do
+      nil -> false
+      i -> Enum.find_value(rows, false, &(Enum.at(&1, i) |> then(fn v -> v && is_binary(v) end)))
+    end
   end
 
   # Bars: sorted and stacked as the config says, their values on them or not.
@@ -1071,12 +1139,25 @@ defmodule Lotus.Web.Charts do
         []
 
       field ->
-        case c["color_scheme"] do
-          "okabe_ito" -> [color: [field: field, scheme: :okabe_ito]]
-          _ -> [color: field]
+        scheme = if c["color_scheme"] == "okabe_ito", do: [scheme: :okabe_ito], else: []
+
+        case scheme ++ highlight(c["highlight"]) do
+          [] -> [color: field]
+          opts -> [color: [field: field] ++ opts]
         end
     end
   end
+
+  # The series that matter, by name, separated by commas: they keep their
+  # colors, the others are gray.
+  defp highlight(value) when is_binary(value) do
+    case value |> String.split(",") |> Enum.map(&String.trim/1) |> Enum.reject(&(&1 == "")) do
+      [] -> []
+      names -> [highlight: names]
+    end
+  end
+
+  defp highlight(_value), do: []
 
   # A value's colors: a sequential ramp, or one that diverges through a
   # neutral at `scheme_mid` (0 unless given).

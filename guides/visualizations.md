@@ -264,7 +264,9 @@ FROM channel_goals;
 
 Colors each region (a country, or a US state) by a value: where the users are, revenue by state.
 
-**Config:** Map (World or United States), Region Field, Value Field.
+**Config:** Map (World or United States), Region Field, Value Field, optional Color/Series Field.
+
+With a Color/Series Field (a category: a party, the product that sells most), each region is in its category's color, lighter as its value is less: who leads each state, and by how much.
 
 The region field holds a country's ISO code (`PRT` or `PT`), its number or its name; or a state's postal code (`CA`), FIPS number (`06`) or name. Regions the map does not know are listed in the browser's console.
 
@@ -427,7 +429,8 @@ Under the fields, both the query editor's settings and a dashboard card's settin
 
 | Option | Chart types | What it does |
 |--------|-------------|--------------|
-| **Values' format** | All | How the numbers read, on the axis, in the tooltips and on the marks: *Automatic* (Fude's choice), *Exact* (1,234,567.8), *Whole* (1,234,568), *Compact* (1.2M), *Percent* (0.42 is 42%) or *Currency*, with its code (USD, EUR…). A KPI shows its exact number with *Exact*. |
+| **Values' format** | All | How the numbers read, on the axis, in the tooltips and on the marks: *Automatic* (Fude's choice), *Exact* (1,234,567.8), *Whole* (1,234,568), *Compact* (1.2M), *Percent* (0.42 is 42%), *Bytes* (1 KB is 1,024 bytes), *Bytes, decimal* (1 KB is 1,000 bytes, as networks and disks count them) or *Currency*, with its code (USD, EUR…). A KPI shows its exact number with *Exact*. |
+| **After each value** | All | Words written after every value, on the axis, on the marks and in the tooltip: `/s`, `ms`, `×`. Up to 16 characters. |
 | **Decimals** | All | How many decimals the values write (0 to 3), with their format or alone: *Exact* with 0 decimals reads 6,893,914. |
 | **Line's format** | Combo | The format of the line, on the right axis. |
 | **Show values** | Bar, horizontal bar, pie, donut, heatmap, line, area | Writes the values on the marks: at the ends of the bars, a stack's total and its segments, each slice's share, each cell's value. On by default, where the values fit. On a line or an area it writes the last value, and is off by default. |
@@ -439,6 +442,9 @@ Under the fields, both the query editor's settings and a dashboard card's settin
 | **Reference line** | Bar, horizontal bar, line, area, scatter, bubble, combo, box plot | A dashed line across the chart at a value, with a label: a goal, a limit, an average. |
 | **Small multiples** | Bar, horizontal bar, line, area, scatter, bubble | The chart once for each value of a field, side by side on the same scales, in as many columns as you choose. Clearer than one chart of many series. |
 | **Colors** | Bar, horizontal bar, line, area, scatter, bubble, pie, donut, histogram, timeline, treemap, radar, radial bars | The series' colors: Fude's own, or *Colorblind-safe* (Okabe–Ito), told apart with the common colour vision deficiencies. |
+| **Highlight** | Bar, horizontal bar, line, area, scatter, bubble (with a series field) | The series that matter, by name, separated by commas: they keep their colors, the others turn gray. Clearer than a legend of many series. |
+| **Name the segments** | Bar, horizontal bar (stacked) | Writes each segment's series name in it, where it fits, in place of its value. |
+| **Join the points of each category** | Scatter, bubble | A line under the points of each category, from its least value to its greatest: a dumbbell, for a before and an after on each row. Put the category on the Y axis. With *Show values*, the least is written below its point and the greatest above. |
 | **Colors** | Heatmap, map | The value's colors: a ramp (blue, green, orange, purple, gray, viridis), or one that diverges from red to blue or red to green through a neutral at a value you choose (0 unless given), for changes and differences. |
 | **Stages** | Funnel | One color, a color for each stage, or each stage lighter than the one before; and the values beside the bars, in them, or none. |
 | **Sparkline** | Sparkline | A fill under the line, dots on the last value or on the last, lowest and highest, and the last value written at the end of the line. |
