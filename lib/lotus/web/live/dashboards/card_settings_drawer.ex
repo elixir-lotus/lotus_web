@@ -9,6 +9,7 @@ defmodule Lotus.Web.Dashboards.CardSettingsDrawer do
   alias Lotus.Web.Charts
   alias Lotus.Web.Dashboards.FilterConnections
   alias Lotus.Web.Dashboards.LiveCards
+  alias Lotus.Web.Queries.ChartFields
   alias Lotus.Web.Queries.ChartOptions
 
   @impl Phoenix.LiveComponent
@@ -255,7 +256,17 @@ defmodule Lotus.Web.Dashboards.CardSettingsDrawer do
               </div>
             <% end %>
           <% else %>
-            <%= if @chart_type do %>
+            <%= if Charts.slots(@chart_type) != [] do %>
+              <ChartFields.fields
+                type={@chart_type}
+                config={@config}
+                columns={@columns}
+                prefix="visualization"
+                label_class="block text-xs text-gray-500 dark:text-gray-400 mb-1"
+                input_class="w-full border border-gray-300 dark:border-gray-600 rounded-lg p-2 text-sm bg-white dark:bg-gray-700 dark:text-white focus:ring-pink-500 focus:border-pink-500"
+              />
+            <% end %>
+            <%= if @chart_type && Charts.slots(@chart_type) == [] do %>
               <div :if={@chart_type in ~w(map bubble_map)}>
                 <label class="block text-xs text-gray-500 dark:text-gray-400 mb-1">
                   <%= gettext("Map") %>
