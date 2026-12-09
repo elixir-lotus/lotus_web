@@ -352,7 +352,7 @@ Under the fields, both the query editor's settings and a dashboard card's settin
 | **Values' format** | All | How the numbers read, on the axis, in the tooltips and on the marks: *Automatic* (Fude's choice), *Exact* (1,234,567.8), *Whole* (1,234,568), *Compact* (1.2M), *Percent* (0.42 is 42%) or *Currency*, with its code (USD, EUR…). A KPI shows its exact number with *Exact*. |
 | **Decimals** | All | How many decimals the values write (0 to 3), with their format or alone: *Exact* with 0 decimals reads 6,893,914. |
 | **Line's format** | Combo | The format of the line, on the right axis. |
-| **Show values on the bars** | Bar, horizontal bar | Writes each bar's value at its end. On by default for horizontal bars. |
+| **Show values** | Bar, horizontal bar, pie, donut, heatmap, line, area | Writes the values on the marks: at the ends of the bars, a stack's total and its segments, each slice's share, each cell's value. On by default, where the values fit. On a line or an area it writes the last value, and is off by default. |
 | **Series** | Bar, horizontal bar, area (with a series field) | *Stacked*, *Side by side* (*Overlapping* for areas), or *Stacked to 100%*, each series as its share. |
 | **Order** | Bar, horizontal bar | The bars as the query returns them, largest or smallest first, or by name. |
 | **Smooth lines** | Line, area, combo, sparkline | Curves through the points instead of straight segments. |

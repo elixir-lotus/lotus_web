@@ -567,16 +567,38 @@ defmodule Lotus.Web.ChartsTest do
       assert wire(result, config)["single"]["format"] == "number"
     end
 
-    test "values on the bars: on for horizontal bars unless turned off, off for others unless on" do
+    test "values on the marks: Fude's where they fit unless turned off; a line's last value when on" do
       labels = fn config -> hd(wire(sales(), config)["layers"])["options"]["labels"] end
+      slices = %{"chart_type" => "pie", "x_field" => "region", "y_field" => "revenue"}
 
-      refute labels.(@bars)
-      assert labels.(Map.put(@bars, "show_values", "true"))
-      assert labels.(Map.put(@bars, "chart_type", "horizontal_bar"))
+      for type <- ~w(bar horizontal_bar), config = Map.put(@bars, "chart_type", type) do
+        assert labels.(config) == nil
+        assert labels.(Map.put(config, "show_values", "true")) == nil
+        assert labels.(Map.put(config, "show_values", "false")) == false
+      end
 
-      refute labels.(
-               Map.merge(@bars, %{"chart_type" => "horizontal_bar", "show_values" => "false"})
-             )
+      for type <- ~w(pie donut), config = Map.put(slices, "chart_type", type) do
+        assert labels.(config) == nil
+        assert labels.(Map.put(config, "show_values", "false")) == false
+      end
+
+      for type <- ~w(line area), config = Map.put(@bars, "chart_type", type) do
+        assert labels.(config) == nil
+        assert labels.(Map.put(config, "show_values", "true")) == true
+      end
+    end
+
+    test "a heatmap's values in its cells unless turned off" do
+      config = %{
+        "chart_type" => "heatmap",
+        "x_field" => "region",
+        "y_field" => "channel",
+        "series_field" => "revenue"
+      }
+
+      labels = fn config -> hd(wire(sales(), config)["layers"])["options"]["labels"] end
+      assert labels.(config) == nil
+      assert labels.(Map.put(config, "show_values", "false")) == false
     end
 
     test "series of areas stack, overlap, or stack to 100%" do

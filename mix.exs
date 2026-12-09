@@ -48,7 +48,7 @@ defmodule Lotus.Web.MixProject do
       {:kotoba, "~> 0.8"},
       {:masu, "~> 0.7"},
       # The charts.
-      {:fude, "~> 0.7"},
+      {:fude, "~> 0.9"},
       # The schema diagram.
       {:hakushi, "~> 0.6"},
       {:phoenix_html, "~> 4.0"},
