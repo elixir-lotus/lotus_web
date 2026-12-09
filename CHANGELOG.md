@@ -678,6 +678,11 @@
 
 ### Fixed
 
+- **Autocomplete offers columns before functions.** Every function ranked
+  above every column, so typing `sta` after `SELECT` in a query on
+  `orders` offered `statement_timestamp` before `status`. The statement's
+  columns now come first, functions after them.
+
 - **The schema browser printed each count twice.** Its header read "3 3
   schemas", "11 11 tables" and "21 21 columns": the template printed the
   count it bound before the label. It now prints only the label.
