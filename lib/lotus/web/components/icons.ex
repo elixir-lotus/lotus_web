@@ -731,6 +731,82 @@ defmodule Lotus.Web.Components.Icons do
 
   attr(:rest, :global)
 
+  def chart_timeline(assigns) do
+    ~H"""
+    <.svg_outline {@rest}>
+      <path d="M3 3v16a2 2 0 0 0 2 2h16" />
+      <rect x="6" y="5" width="7" height="3" rx="0.5" />
+      <rect x="10" y="10" width="8" height="3" rx="0.5" />
+      <rect x="14" y="15" width="6" height="3" rx="0.5" />
+    </.svg_outline>
+    """
+  end
+
+  attr(:rest, :global)
+
+  def chart_candlestick(assigns) do
+    ~H"""
+    <.svg_outline {@rest}>
+      <path d="M3 3v16a2 2 0 0 0 2 2h16" />
+      <path d="M8 5v12M13 8v10M18 4v9" />
+      <rect x="6.5" y="8" width="3" height="6" rx="0.5" fill="currentColor" />
+      <rect x="11.5" y="10" width="3" height="5" rx="0.5" />
+      <rect x="16.5" y="6" width="3" height="4" rx="0.5" fill="currentColor" />
+    </.svg_outline>
+    """
+  end
+
+  attr(:rest, :global)
+
+  def chart_boxplot(assigns) do
+    ~H"""
+    <.svg_outline {@rest}>
+      <path d="M3 3v16a2 2 0 0 0 2 2h16" />
+      <path d="M9 4v4M9 15v3M16 7v3M16 15v2" />
+      <rect x="7" y="8" width="4" height="7" rx="0.5" />
+      <path d="M7 11h4" />
+      <rect x="14" y="10" width="4" height="5" rx="0.5" />
+      <path d="M14 12h4" />
+    </.svg_outline>
+    """
+  end
+
+  attr(:rest, :global)
+
+  def chart_treemap(assigns) do
+    ~H"""
+    <.svg_outline {@rest}>
+      <rect x="3" y="3" width="18" height="18" rx="2" />
+      <path d="M12 3v18M12 12h9M16.5 12v9M3 14h9" />
+    </.svg_outline>
+    """
+  end
+
+  attr(:rest, :global)
+
+  def chart_radar(assigns) do
+    ~H"""
+    <.svg_outline {@rest}>
+      <path d="M12 3l8.5 6.2-3.3 10H6.8l-3.3-10z" />
+      <path d="M12 8l4 3-1.5 5h-5L8 11z" fill="currentColor" fill-opacity="0.3" />
+    </.svg_outline>
+    """
+  end
+
+  attr(:rest, :global)
+
+  def chart_radial_bar(assigns) do
+    ~H"""
+    <.svg_outline {@rest}>
+      <path d="M12 3a9 9 0 1 1-9 9" />
+      <path d="M12 7a5 5 0 1 1-5 5" />
+      <path d="M12 3v4" stroke-linecap="round" />
+    </.svg_outline>
+    """
+  end
+
+  attr(:rest, :global)
+
   def chart_gauge(assigns) do
     ~H"""
     <.svg_outline {@rest}>

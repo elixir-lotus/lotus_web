@@ -71,6 +71,14 @@ defmodule Lotus.Web.Queries.ChartOptions do
           default={Charts.show_values_default?(@type)}
           label={gettext("Show values")}
         />
+        <.switch
+          :if={"outliers" in @keys}
+          config={@config}
+          prefix={@prefix}
+          key="outliers"
+          default={true}
+          label={gettext("Show outliers")}
+        />
       </section>
 
       <section :if={"color_scheme" in @keys} class="space-y-3">

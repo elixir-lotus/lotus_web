@@ -398,6 +398,86 @@ defmodule Lotus.Web.ChartsTest do
       assert waterfall["kind"] == "waterfall"
     end
 
+    test "a timeline: a bar for each task from its start to its end" do
+      plan =
+        result(["task", "start", "finish", "team"], [
+          ["Design", ~D[2026-01-05], ~D[2026-02-10], "Product"],
+          ["Build", ~D[2026-02-01], ~D[2026-04-15], "Engineering"]
+        ])
+
+      config = %{
+        "chart_type" => "timeline",
+        "y_field" => "task",
+        "x_field" => "start",
+        "x2_field" => "finish",
+        "series_field" => "team"
+      }
+
+      assert Charts.valid_config?(config)
+      refute Charts.valid_config?(Map.delete(config, "x2_field"))
+      assert Charts.build_config(config) == config
+      assert wire(plan, config)["kind"] == "timeline"
+    end
+
+    test "a candlestick: open, high, low and close for each day" do
+      prices =
+        result(["day", "open", "high", "low", "close"], [
+          [~D[2026-03-02], 10.0, 12.5, 9.5, 12.0],
+          [~D[2026-03-03], 12.0, 12.2, 10.1, 10.4]
+        ])
+
+      config = %{
+        "chart_type" => "candlestick",
+        "x_field" => "day",
+        "open_field" => "open",
+        "high_field" => "high",
+        "low_field" => "low",
+        "close_field" => "close"
+      }
+
+      assert Charts.valid_config?(config)
+      refute Charts.valid_config?(Map.delete(config, "low_field"))
+      assert Charts.build_config(config) == config
+      assert wire(prices, config)["kind"] == "candlestick"
+    end
+
+    test "a box plot, with its outliers unless turned off" do
+      days = result(["region", "days"], for(d <- [2, 3, 3, 4, 4, 5, 40], do: ["North", d]))
+      config = %{"chart_type" => "boxplot", "x_field" => "region", "y_field" => "days"}
+
+      assert Charts.valid_config?(config)
+      assert wire(days, config)["kind"] == "boxplot"
+      assert length(wire(days, config)["layers"]) == 2
+
+      off = Charts.build_config(Map.put(config, "outliers", "false"))
+      assert off["outliers"] == "false"
+      assert length(wire(days, off)["layers"]) == 1
+    end
+
+    test "a treemap, a radar and radial bars" do
+      for type <- ~w(treemap radar radial_bar) do
+        config = %{
+          "chart_type" => type,
+          "x_field" => "region",
+          "y_field" => "revenue",
+          "series_field" => "channel"
+        }
+
+        assert Charts.valid_config?(config)
+        assert wire(sales(), config)["kind"] == type
+      end
+
+      config = %{
+        "chart_type" => "radial_bar",
+        "x_field" => "region",
+        "y_field" => "revenue",
+        "max_value" => "500"
+      }
+
+      assert Charts.build_config(config)["max_value"] == "500"
+      assert wire(sales(), config)["kind"] == "radial_bar"
+    end
+
     test "a sparkline has no axes" do
       wire =
         wire(months(), %{"chart_type" => "sparkline", "x_field" => "month", "y_field" => "orders"})
