@@ -16,6 +16,8 @@
 
 **A LiveView-powered BI interface that mounts directly in your Phoenix app — query editor, dashboards, charts, and AI-powered query generation in plain English. No separate deployment needed.**
 
+Lotus Web is the UI for [Lotus](https://github.com/elixir-lotus/lotus), the BI engine it runs on: data sources, queries, visibility rules, caching and the AI assistant live there.
+
 [Try the live demo](https://demo.lotusbi.com/lotus)
 
 <!-- TODO: Replace with a 30-second demo GIF showing: mount in router → open browser → write a query → see chart → save to dashboard -->
