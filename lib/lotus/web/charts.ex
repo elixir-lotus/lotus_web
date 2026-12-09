@@ -69,6 +69,8 @@ defmodule Lotus.Web.Charts do
         "sparkline_area" => boolean, "sparkline_points" => "last" | "extremes",
         "sparkline_value" => boolean,
         "animate" => boolean (default: true),
+        "zoom" => boolean (line, area, scatter, bubble, histogram: a drag
+                  across the x axis zooms to it),
         "data_table" => "swap" | "below" | "none" (where the chart's Data shows)
       }
 
@@ -291,6 +293,7 @@ defmodule Lotus.Web.Charts do
   @tooltip ["tooltip_fields"]
   @tooltip_adds ["tooltip_adds"]
   @motion ["animate"]
+  @zoom ["zoom"]
   @table ["data_table"]
   @marks ~w(mark_max mark_min)
   @band ~w(band_from band_to band_label)
@@ -327,7 +330,8 @@ defmodule Lotus.Web.Charts do
         @series_scheme ++
         @highlight ++
         @tooltip ++
-        @tooltip_adds ++ @marks ++ @reference ++ @band ++ @facet ++ @words ++ @motion ++ @table
+        @tooltip_adds ++
+        @marks ++ @reference ++ @band ++ @facet ++ @words ++ @motion ++ @zoom ++ @table
 
   # An area starts at zero: it is filled down to it.
   def option_keys("area"),
@@ -337,14 +341,16 @@ defmodule Lotus.Web.Charts do
         @series_scheme ++
         @highlight ++
         @tooltip ++
-        @tooltip_adds ++ @marks ++ @reference ++ @band ++ @facet ++ @words ++ @motion ++ @table
+        @tooltip_adds ++
+        @marks ++ @reference ++ @band ++ @facet ++ @words ++ @motion ++ @zoom ++ @table
 
   def option_keys(type) when type in ~w(scatter bubble),
     do:
       @format ++
         ~w(y_axis_zero connect show_values) ++
         @series_scheme ++
-        @highlight ++ @tooltip ++ @reference ++ @band ++ @facet ++ @words ++ @motion ++ @table
+        @highlight ++
+        @tooltip ++ @reference ++ @band ++ @facet ++ @words ++ @motion ++ @zoom ++ @table
 
   def option_keys("combo"),
     do:
@@ -369,7 +375,8 @@ defmodule Lotus.Web.Charts do
   def option_keys("bubble_map"),
     do: @format ++ @series_scheme ++ @tooltip ++ @words ++ @motion ++ @table
 
-  def option_keys("histogram"), do: @format ++ @series_scheme ++ @words ++ @motion ++ @table
+  def option_keys("histogram"),
+    do: @format ++ @series_scheme ++ @words ++ @motion ++ @zoom ++ @table
 
   def option_keys("funnel"),
     do: @format ++ ~w(funnel_colors funnel_labels) ++ @words ++ @motion ++ @table
@@ -423,7 +430,17 @@ defmodule Lotus.Web.Charts do
     |> marks(type, data, config)
     |> band(type, data, config)
     |> facet(type, config)
+    |> zoom(type, config)
   end
+
+  # A drag across the x axis zooms the chart to that range (a double click
+  # goes back), on the charts of times and numbers along x.
+  @zoom_types ~w(line area scatter bubble histogram)
+
+  defp zoom(chart, type, c) when type in @zoom_types,
+    do: if(on?(c["zoom"], false), do: %{chart | brush: :zoom}, else: chart)
+
+  defp zoom(chart, _type, _c), do: chart
 
   @doc """
   Draws the chart of a result and a config, in the dashboard's language
@@ -451,13 +468,23 @@ defmodule Lotus.Web.Charts do
     doc: "the marks that stand out, the others faded (Fude's `selected`), by channel"
   )
 
+  attr(:brush, :atom,
+    default: nil,
+    doc: "what a drag across the x axis does, over the config's: `:select` sends `\"fude:brush\"`"
+  )
+
+  attr(:link, :string,
+    default: nil,
+    doc: "charts of the same link show the place hovered on one together"
+  )
+
   attr(:class, :any, default: nil)
   attr(:rest, :global, include: ~w(phx-target))
 
   def draw(assigns) do
     assigns =
       assign(assigns,
-        built: build_chart(assigns.result, assigns.config),
+        built: assigns.result |> build_chart(assigns.config) |> brush(assigns.brush),
         locale: Gettext.get_locale(Lotus.Web.Gettext),
         table: data_table(assigns.config["data_table"])
       )
@@ -474,6 +501,7 @@ defmodule Lotus.Web.Charts do
           table={@table}
           select={@select}
           selected={@selected}
+          link={@link}
           class={["lotus-chart", @class]}
           {@rest}
         />
@@ -484,6 +512,11 @@ defmodule Lotus.Web.Charts do
     <% end %>
     """
   end
+
+  defp brush({:ok, chart}, brush) when brush in [:zoom, :select],
+    do: {:ok, %{chart | brush: brush}}
+
+  defp brush(built, _brush), do: built
 
   # Where a chart's data shows (Fude's `table`): in the plot's place by
   # default, as every chart here has a height of its own.

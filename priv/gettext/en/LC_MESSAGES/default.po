@@ -316,14 +316,14 @@ msgstr ""
 msgid "Query deleted successfully"
 msgstr ""
 
-#: lib/lotus/web/pages/public_dashboard_page.ex:442
+#: lib/lotus/web/pages/public_dashboard_page.ex:452
 #: lib/lotus/web/pages/query_editor_page.ex:1539
 #: lib/lotus/web/pages/query_editor_page.ex:1544
 #, elixir-autogen, elixir-format
 msgid "Query execution failed"
 msgstr ""
 
-#: lib/lotus/web/pages/dashboard_editor_page.ex:1418
+#: lib/lotus/web/pages/dashboard_editor_page.ex:1428
 #: lib/lotus/web/pages/query_editor_page.ex:2758
 #: lib/lotus/web/pages/query_editor_page.ex:2773
 #, elixir-autogen, elixir-format
@@ -413,7 +413,7 @@ msgstr ""
 
 #: lib/lotus/web/commands.ex:229
 #: lib/lotus/web/commands.ex:249
-#: lib/lotus/web/live/dashboards/card_component.ex:120
+#: lib/lotus/web/live/dashboards/card_component.ex:121
 #: lib/lotus/web/live/dashboards/components.ex:229
 #: lib/lotus/web/live/queries/variable_settings_component.ex:75
 #, elixir-autogen, elixir-format
@@ -430,7 +430,7 @@ msgstr ""
 msgid "Showing 0"
 msgstr ""
 
-#: lib/lotus/web/live/queries/chart_options.ex:384
+#: lib/lotus/web/live/queries/chart_options.ex:385
 #: lib/lotus/web/live/queries/segmented_data_selector_component.ex:29
 #: lib/lotus/web/pages/queries_page.ex:230
 #, elixir-autogen, elixir-format
@@ -465,7 +465,7 @@ msgid "Testing..."
 msgstr ""
 
 #: lib/lotus/web/live/dashboards/add_card_modal.ex:42
-#: lib/lotus/web/live/dashboards/card_component.ex:540
+#: lib/lotus/web/live/dashboards/card_component.ex:542
 #: lib/lotus/web/live/dashboards/card_settings_drawer.ex:631
 #: lib/lotus/web/live/dashboards/components.ex:211
 #: lib/lotus/web/live/queries/variable_settings_component.ex:118
@@ -638,8 +638,8 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: lib/lotus/web/components/layouts.ex:248
-#: lib/lotus/web/live/dashboards/card_component.ex:463
-#: lib/lotus/web/live/dashboards/card_component.ex:464
+#: lib/lotus/web/live/dashboards/card_component.ex:465
+#: lib/lotus/web/live/dashboards/card_component.ex:466
 #: lib/lotus/web/live/queries/ai_assistant_component.ex:125
 #: lib/lotus/web/live/queries/schema_diagram_component.ex:61
 #, elixir-autogen, elixir-format
@@ -713,7 +713,7 @@ msgstr ""
 msgid "Change"
 msgstr ""
 
-#: lib/lotus/web/charts.ex:129
+#: lib/lotus/web/charts.ex:131
 #: lib/lotus/web/live/dashboards/components.ex:208
 #, elixir-autogen, elixir-format
 msgid "Chart"
@@ -736,8 +736,8 @@ msgstr ""
 msgid "Choose a chart type to visualize your data."
 msgstr ""
 
-#: lib/lotus/web/charts.ex:174
-#: lib/lotus/web/charts.ex:207
+#: lib/lotus/web/charts.ex:176
+#: lib/lotus/web/charts.ex:209
 #: lib/lotus/web/live/dashboards/card_settings_drawer.ex:366
 #: lib/lotus/web/live/queries/visualization_settings_component.ex:742
 #: lib/lotus/web/live/queries/visualization_settings_component.ex:882
@@ -769,8 +769,8 @@ msgid "Group data by this field using different colors"
 msgstr ""
 
 #: lib/lotus/web/live/dashboards/card_settings_drawer.ex:197
-#: lib/lotus/web/live/queries/chart_options.ex:307
-#: lib/lotus/web/live/queries/chart_options.ex:334
+#: lib/lotus/web/live/queries/chart_options.ex:308
+#: lib/lotus/web/live/queries/chart_options.ex:335
 #: lib/lotus/web/live/queries/visualization_settings_component.ex:426
 #: lib/lotus/web/live/queries/visualization_settings_component.ex:481
 #: lib/lotus/web/live/queries/visualization_settings_component.ex:539
@@ -789,8 +789,8 @@ msgstr ""
 #: lib/lotus/web/live/queries/chart_fields.ex:41
 #: lib/lotus/web/live/queries/chart_options.ex:167
 #: lib/lotus/web/live/queries/chart_options.ex:182
-#: lib/lotus/web/live/queries/chart_options.ex:234
-#: lib/lotus/web/live/queries/chart_options.ex:352
+#: lib/lotus/web/live/queries/chart_options.ex:235
+#: lib/lotus/web/live/queries/chart_options.ex:353
 #: lib/lotus/web/live/queries/editor_component.ex:259
 #: lib/lotus/web/live/queries/visualization_settings_component.ex:448
 #: lib/lotus/web/live/queries/visualization_settings_component.ex:623
@@ -970,7 +970,7 @@ msgstr "Are you sure you want to delete this card?"
 msgid "Are you sure you want to delete this dashboard? This action cannot be undone."
 msgstr "Are you sure you want to delete this dashboard? This action cannot be undone."
 
-#: lib/lotus/web/charts.ex:106
+#: lib/lotus/web/charts.ex:108
 #, elixir-autogen, elixir-format
 msgid "Area Chart"
 msgstr ""
@@ -985,12 +985,12 @@ msgstr ""
 msgid "Automatically refresh all cards at this interval."
 msgstr ""
 
-#: lib/lotus/web/charts.ex:103
+#: lib/lotus/web/charts.ex:105
 #, elixir-autogen, elixir-format
 msgid "Bar Chart"
 msgstr ""
 
-#: lib/lotus/web/live/dashboards/card_component.ex:544
+#: lib/lotus/web/live/dashboards/card_component.ex:546
 #: lib/lotus/web/live/dashboards/card_settings_drawer.ex:635
 #, elixir-autogen, elixir-format
 msgid "Card"
@@ -1048,8 +1048,8 @@ msgstr ""
 msgid "Dashboard"
 msgstr ""
 
-#: lib/lotus/web/pages/public_dashboard_page.ex:303
-#: lib/lotus/web/pages/public_dashboard_page.ex:418
+#: lib/lotus/web/pages/public_dashboard_page.ex:313
+#: lib/lotus/web/pages/public_dashboard_page.ex:428
 #, elixir-autogen, elixir-format
 msgid "Dashboard Not Found"
 msgstr ""
@@ -1059,24 +1059,24 @@ msgstr ""
 msgid "Dashboard Settings"
 msgstr ""
 
-#: lib/lotus/web/pages/dashboard_editor_page.ex:1326
+#: lib/lotus/web/pages/dashboard_editor_page.ex:1336
 #, elixir-autogen, elixir-format
 msgid "Dashboard deleted successfully"
 msgstr ""
 
 #: lib/lotus/web/pages/dashboard_editor_page.ex:649
-#: lib/lotus/web/pages/dashboard_editor_page.ex:1211
-#: lib/lotus/web/pages/dashboard_editor_page.ex:1332
+#: lib/lotus/web/pages/dashboard_editor_page.ex:1221
+#: lib/lotus/web/pages/dashboard_editor_page.ex:1342
 #, elixir-autogen, elixir-format
 msgid "Dashboard not found"
 msgstr ""
 
-#: lib/lotus/web/pages/public_dashboard_page.ex:303
+#: lib/lotus/web/pages/public_dashboard_page.ex:313
 #, elixir-autogen, elixir-format
 msgid "Dashboard not found or no longer public"
 msgstr ""
 
-#: lib/lotus/web/pages/dashboard_editor_page.ex:1247
+#: lib/lotus/web/pages/dashboard_editor_page.ex:1257
 #, elixir-autogen, elixir-format
 msgid "Dashboard saved successfully!"
 msgstr ""
@@ -1130,13 +1130,13 @@ msgstr ""
 msgid "External link"
 msgstr ""
 
-#: lib/lotus/web/pages/dashboard_editor_page.ex:1340
+#: lib/lotus/web/pages/dashboard_editor_page.ex:1350
 #, elixir-autogen, elixir-format
 msgid "Failed to delete dashboard"
 msgstr "Failed to delete dashboard"
 
-#: lib/lotus/web/pages/dashboard_editor_page.ex:1254
-#: lib/lotus/web/pages/dashboard_editor_page.ex:1266
+#: lib/lotus/web/pages/dashboard_editor_page.ex:1264
+#: lib/lotus/web/pages/dashboard_editor_page.ex:1276
 #, elixir-autogen, elixir-format
 msgid "Failed to save dashboard"
 msgstr "Failed to save dashboard"
@@ -1146,7 +1146,7 @@ msgstr "Failed to save dashboard"
 msgid "Filter Mappings"
 msgstr ""
 
-#: lib/lotus/web/live/dashboards/card_component.ex:541
+#: lib/lotus/web/live/dashboards/card_component.ex:543
 #: lib/lotus/web/live/dashboards/card_settings_drawer.ex:632
 #, elixir-autogen, elixir-format
 msgid "Heading"
@@ -1157,13 +1157,13 @@ msgstr ""
 msgid "Heading Text"
 msgstr ""
 
-#: lib/lotus/web/charts.ex:105
+#: lib/lotus/web/charts.ex:107
 #, elixir-autogen, elixir-format
 msgid "Line Chart"
 msgstr ""
 
 #: lib/lotus/web/live/dashboards/add_card_modal.ex:45
-#: lib/lotus/web/live/dashboards/card_component.ex:542
+#: lib/lotus/web/live/dashboards/card_component.ex:544
 #: lib/lotus/web/live/dashboards/card_settings_drawer.ex:633
 #, elixir-autogen, elixir-format
 msgid "Link"
@@ -1194,12 +1194,12 @@ msgstr ""
 msgid "No dashboards yet."
 msgstr ""
 
-#: lib/lotus/web/live/dashboards/card_component.ex:606
+#: lib/lotus/web/live/dashboards/card_component.ex:610
 #, elixir-autogen, elixir-format
 msgid "No data"
 msgstr ""
 
-#: lib/lotus/web/live/dashboards/card_component.ex:686
+#: lib/lotus/web/live/dashboards/card_component.ex:690
 #, elixir-autogen, elixir-format
 msgid "No link set"
 msgstr ""
@@ -1209,7 +1209,7 @@ msgstr ""
 msgid "Not mapped"
 msgstr ""
 
-#: lib/lotus/web/charts.ex:110
+#: lib/lotus/web/charts.ex:112
 #, elixir-autogen, elixir-format
 msgid "Pie Chart"
 msgstr ""
@@ -1232,8 +1232,8 @@ msgstr ""
 #: lib/lotus/web/commands.ex:115
 #: lib/lotus/web/components/layouts/live.html.heex:60
 #: lib/lotus/web/live/dashboards/add_card_modal.ex:36
-#: lib/lotus/web/live/dashboards/card_component.ex:536
-#: lib/lotus/web/live/dashboards/card_component.ex:539
+#: lib/lotus/web/live/dashboards/card_component.ex:538
+#: lib/lotus/web/live/dashboards/card_component.ex:541
 #: lib/lotus/web/live/dashboards/card_settings_drawer.ex:101
 #: lib/lotus/web/live/dashboards/card_settings_drawer.ex:627
 #: lib/lotus/web/live/dashboards/card_settings_drawer.ex:630
@@ -1249,7 +1249,7 @@ msgstr "Query"
 msgid "Query timeout"
 msgstr ""
 
-#: lib/lotus/web/live/dashboards/card_component.ex:333
+#: lib/lotus/web/live/dashboards/card_component.ex:335
 #, elixir-autogen, elixir-format
 msgid "Refresh"
 msgstr ""
@@ -1266,7 +1266,7 @@ msgstr ""
 msgid "Save Dashboard"
 msgstr ""
 
-#: lib/lotus/web/charts.ex:108
+#: lib/lotus/web/charts.ex:110
 #, elixir-autogen, elixir-format
 msgid "Scatter Plot"
 msgstr "Scatter Plot"
@@ -1316,22 +1316,22 @@ msgstr ""
 msgid "minutes"
 msgstr ""
 
-#: lib/lotus/web/pages/dashboard_editor_page.ex:1199
+#: lib/lotus/web/pages/dashboard_editor_page.ex:1209
 #, elixir-autogen, elixir-format
 msgid "Failed to disable sharing"
 msgstr "Failed to disable sharing"
 
-#: lib/lotus/web/pages/dashboard_editor_page.ex:1189
+#: lib/lotus/web/pages/dashboard_editor_page.ex:1199
 #, elixir-autogen, elixir-format
 msgid "Failed to enable sharing"
 msgstr "Failed to enable sharing"
 
-#: lib/lotus/web/pages/dashboard_editor_page.ex:1197
+#: lib/lotus/web/pages/dashboard_editor_page.ex:1207
 #, elixir-autogen, elixir-format
 msgid "Public sharing disabled"
 msgstr "Public sharing disabled"
 
-#: lib/lotus/web/pages/dashboard_editor_page.ex:1187
+#: lib/lotus/web/pages/dashboard_editor_page.ex:1197
 #, elixir-autogen, elixir-format
 msgid "Public sharing enabled"
 msgstr "Public sharing enabled"
@@ -1479,12 +1479,12 @@ msgstr ""
 msgid "Bar Series (Y-Axis)"
 msgstr ""
 
-#: lib/lotus/web/charts.ex:109
+#: lib/lotus/web/charts.ex:111
 #, elixir-autogen, elixir-format
 msgid "Bubble Chart"
 msgstr ""
 
-#: lib/lotus/web/charts.ex:92
+#: lib/lotus/web/charts.ex:94
 #, elixir-autogen, elixir-format
 msgid "Charts"
 msgstr ""
@@ -1494,7 +1494,7 @@ msgstr ""
 msgid "Column Field"
 msgstr ""
 
-#: lib/lotus/web/charts.ex:107
+#: lib/lotus/web/charts.ex:109
 #, elixir-autogen, elixir-format
 msgid "Combo Chart"
 msgstr ""
@@ -1516,12 +1516,12 @@ msgstr ""
 msgid "Data Field"
 msgstr ""
 
-#: lib/lotus/web/charts.ex:94
+#: lib/lotus/web/charts.ex:96
 #, elixir-autogen, elixir-format
 msgid "Distribution"
 msgstr ""
 
-#: lib/lotus/web/charts.ex:111
+#: lib/lotus/web/charts.ex:113
 #, elixir-autogen, elixir-format
 msgid "Donut Chart"
 msgstr ""
@@ -1531,12 +1531,12 @@ msgstr ""
 msgid "Field to compare against for trend calculation"
 msgstr ""
 
-#: lib/lotus/web/charts.ex:112
+#: lib/lotus/web/charts.ex:114
 #, elixir-autogen, elixir-format
 msgid "Funnel Chart"
 msgstr ""
 
-#: lib/lotus/web/charts.ex:120
+#: lib/lotus/web/charts.ex:122
 #, elixir-autogen, elixir-format
 msgid "Gauge"
 msgstr ""
@@ -1547,22 +1547,22 @@ msgstr ""
 msgid "Goal Value"
 msgstr ""
 
-#: lib/lotus/web/charts.ex:114
+#: lib/lotus/web/charts.ex:116
 #, elixir-autogen, elixir-format
 msgid "Heatmap"
 msgstr ""
 
-#: lib/lotus/web/charts.ex:115
+#: lib/lotus/web/charts.ex:117
 #, elixir-autogen, elixir-format
 msgid "Histogram"
 msgstr ""
 
-#: lib/lotus/web/charts.ex:104
+#: lib/lotus/web/charts.ex:106
 #, elixir-autogen, elixir-format
 msgid "Horizontal Bar"
 msgstr ""
 
-#: lib/lotus/web/charts.ex:118
+#: lib/lotus/web/charts.ex:120
 #, elixir-autogen, elixir-format
 msgid "KPI Card"
 msgstr ""
@@ -1614,12 +1614,12 @@ msgstr ""
 msgid "Numeric field to control bubble size"
 msgstr ""
 
-#: lib/lotus/web/charts.ex:95
+#: lib/lotus/web/charts.ex:97
 #, elixir-autogen, elixir-format
 msgid "Part of whole"
 msgstr ""
 
-#: lib/lotus/web/charts.ex:121
+#: lib/lotus/web/charts.ex:123
 #, elixir-autogen, elixir-format
 msgid "Progress Bar"
 msgstr ""
@@ -1674,7 +1674,7 @@ msgstr ""
 msgid "Select a Value Field to display the trend."
 msgstr ""
 
-#: lib/lotus/web/charts.ex:98
+#: lib/lotus/web/charts.ex:100
 #, elixir-autogen, elixir-format
 msgid "Single value"
 msgstr ""
@@ -1685,7 +1685,7 @@ msgstr ""
 msgid "Size Field"
 msgstr ""
 
-#: lib/lotus/web/charts.ex:122
+#: lib/lotus/web/charts.ex:124
 #: lib/lotus/web/live/queries/chart_options.ex:173
 #, elixir-autogen, elixir-format
 msgid "Sparkline"
@@ -1726,7 +1726,7 @@ msgstr ""
 msgid "Toggle Visualization Settings"
 msgstr ""
 
-#: lib/lotus/web/charts.ex:119
+#: lib/lotus/web/charts.ex:121
 #, elixir-autogen, elixir-format
 msgid "Trend"
 msgstr ""
@@ -1737,10 +1737,10 @@ msgstr ""
 msgid "Use previous row"
 msgstr ""
 
-#: lib/lotus/web/charts.ex:191
-#: lib/lotus/web/charts.ex:198
-#: lib/lotus/web/charts.ex:206
-#: lib/lotus/web/charts.ex:214
+#: lib/lotus/web/charts.ex:193
+#: lib/lotus/web/charts.ex:200
+#: lib/lotus/web/charts.ex:208
+#: lib/lotus/web/charts.ex:216
 #: lib/lotus/web/live/dashboards/card_settings_drawer.ex:183
 #: lib/lotus/web/live/dashboards/card_settings_drawer.ex:651
 #: lib/lotus/web/live/queries/visualization_settings_component.ex:408
@@ -1763,7 +1763,7 @@ msgstr ""
 msgid "Visualization settings"
 msgstr ""
 
-#: lib/lotus/web/charts.ex:113
+#: lib/lotus/web/charts.ex:115
 #, elixir-autogen, elixir-format
 msgid "Waterfall"
 msgstr ""
@@ -2107,7 +2107,7 @@ msgstr ""
 msgid "Depends On"
 msgstr ""
 
-#: lib/lotus/web/pages/dashboard_editor_page.ex:1284
+#: lib/lotus/web/pages/dashboard_editor_page.ex:1294
 #, elixir-autogen, elixir-format
 msgid "Failed to save filter %{name}: %{errors}"
 msgstr ""
@@ -2127,37 +2127,37 @@ msgstr ""
 msgid "Source Query"
 msgstr ""
 
-#: lib/lotus/web/pages/dashboard_editor_page.ex:1844
+#: lib/lotus/web/pages/dashboard_editor_page.ex:1854
 #, elixir-autogen, elixir-format
 msgid "Source query not found"
 msgstr ""
 
-#: lib/lotus/web/pages/dashboard_editor_page.ex:1797
+#: lib/lotus/web/pages/dashboard_editor_page.ex:1807
 #, elixir-autogen, elixir-format
 msgid "cannot be the filter itself"
 msgstr ""
 
-#: lib/lotus/web/pages/dashboard_editor_page.ex:1800
+#: lib/lotus/web/pages/dashboard_editor_page.ex:1810
 #, elixir-autogen, elixir-format
 msgid "must be a filter of the same dashboard"
 msgstr ""
 
-#: lib/lotus/web/pages/dashboard_editor_page.ex:1794
+#: lib/lotus/web/pages/dashboard_editor_page.ex:1804
 #, elixir-autogen, elixir-format
 msgid "needs a source query"
 msgstr ""
 
-#: lib/lotus/web/pages/dashboard_editor_page.ex:1788
+#: lib/lotus/web/pages/dashboard_editor_page.ex:1798
 #, elixir-autogen, elixir-format
 msgid "needs the select widget"
 msgstr ""
 
-#: lib/lotus/web/pages/dashboard_editor_page.ex:1803
+#: lib/lotus/web/pages/dashboard_editor_page.ex:1813
 #, elixir-autogen, elixir-format
 msgid "would create a dependency cycle"
 msgstr ""
 
-#: lib/lotus/web/pages/dashboard_editor_page.ex:1743
+#: lib/lotus/web/pages/dashboard_editor_page.ex:1753
 #, elixir-autogen, elixir-format
 msgid "%{label} is a date range. A Date filter takes Today, Yesterday or a fixed date."
 msgstr ""
@@ -2318,7 +2318,7 @@ msgstr ""
 msgid "Clear"
 msgstr ""
 
-#: lib/lotus/web/live/queries/chart_options.ex:357
+#: lib/lotus/web/live/queries/chart_options.ex:358
 #: lib/lotus/web/live/queries/results_component.ex:250
 #: lib/lotus/web/queries/masu_messages.ex:32
 #, elixir-autogen, elixir-format
@@ -2440,7 +2440,7 @@ msgstr ""
 msgid "Following {label}"
 msgstr ""
 
-#: lib/lotus/web/live/queries/chart_options.ex:298
+#: lib/lotus/web/live/queries/chart_options.ex:299
 #: lib/lotus/web/queries/masu_messages.ex:77
 #, elixir-autogen, elixir-format
 msgid "From"
@@ -2762,7 +2762,7 @@ msgstr ""
 msgid "This action no longer applies"
 msgstr ""
 
-#: lib/lotus/web/live/queries/chart_options.ex:302
+#: lib/lotus/web/live/queries/chart_options.ex:303
 #: lib/lotus/web/queries/masu_messages.ex:179
 #, elixir-autogen, elixir-format
 msgid "To"
@@ -3197,7 +3197,7 @@ msgstr ""
 msgid "{label}: {done} of {total}"
 msgstr ""
 
-#: lib/lotus/web/live/queries/chart_options.ex:350
+#: lib/lotus/web/live/queries/chart_options.ex:351
 #, elixir-autogen, elixir-format
 msgid "A chart for each"
 msgstr ""
@@ -3207,24 +3207,24 @@ msgstr ""
 msgid "As the query returns them"
 msgstr ""
 
-#: lib/lotus/web/live/queries/chart_options.ex:323
+#: lib/lotus/web/live/queries/chart_options.ex:324
 #: lib/lotus/web/pages/schedules_page.ex:426
 #, elixir-autogen, elixir-format
 msgid "At"
 msgstr ""
 
-#: lib/lotus/web/live/queries/chart_options.ex:364
+#: lib/lotus/web/live/queries/chart_options.ex:365
 #, elixir-autogen, elixir-format
 msgid "Auto"
 msgstr ""
 
 #: lib/lotus/web/live/queries/chart_options.ex:59
-#: lib/lotus/web/live/queries/chart_options.ex:502
+#: lib/lotus/web/live/queries/chart_options.ex:503
 #, elixir-autogen, elixir-format
 msgid "Automatic"
 msgstr ""
 
-#: lib/lotus/web/live/queries/chart_options.ex:497
+#: lib/lotus/web/live/queries/chart_options.ex:498
 #, elixir-autogen, elixir-format
 msgid "Bars' format"
 msgstr ""
@@ -3234,23 +3234,23 @@ msgstr ""
 msgid "By name"
 msgstr ""
 
-#: lib/lotus/web/live/queries/chart_options.ex:505
+#: lib/lotus/web/live/queries/chart_options.ex:506
 #, elixir-autogen, elixir-format
 msgid "Compact (1.2M)"
 msgstr ""
 
-#: lib/lotus/web/live/queries/chart_options.ex:429
-#: lib/lotus/web/live/queries/chart_options.ex:509
+#: lib/lotus/web/live/queries/chart_options.ex:430
+#: lib/lotus/web/live/queries/chart_options.ex:510
 #, elixir-autogen, elixir-format
 msgid "Currency"
 msgstr ""
 
-#: lib/lotus/web/live/queries/chart_options.ex:503
+#: lib/lotus/web/live/queries/chart_options.ex:504
 #, elixir-autogen, elixir-format
 msgid "Exact (1,234,567.8)"
 msgstr ""
 
-#: lib/lotus/web/live/queries/chart_options.ex:496
+#: lib/lotus/web/live/queries/chart_options.ex:497
 #: lib/lotus/web/schedules/deliveries.ex:377
 #, elixir-autogen, elixir-format
 msgid "Format"
@@ -3281,17 +3281,17 @@ msgstr ""
 msgid "Order"
 msgstr ""
 
-#: lib/lotus/web/live/queries/chart_options.ex:546
+#: lib/lotus/web/live/queries/chart_options.ex:547
 #, elixir-autogen, elixir-format
 msgid "Overlapping"
 msgstr ""
 
-#: lib/lotus/web/live/queries/chart_options.ex:506
+#: lib/lotus/web/live/queries/chart_options.ex:507
 #, elixir-autogen, elixir-format
 msgid "Percent (0.42 → 42%)"
 msgstr ""
 
-#: lib/lotus/web/live/queries/chart_options.ex:320
+#: lib/lotus/web/live/queries/chart_options.ex:321
 #, elixir-autogen, elixir-format
 msgid "Reference line"
 msgstr ""
@@ -3306,13 +3306,13 @@ msgstr ""
 msgid "Show values"
 msgstr ""
 
-#: lib/lotus/web/live/queries/chart_options.ex:554
+#: lib/lotus/web/live/queries/chart_options.ex:555
 #: lib/lotus/web/live/queries/results_component.ex:312
 #, elixir-autogen, elixir-format
 msgid "Side by side"
 msgstr ""
 
-#: lib/lotus/web/live/queries/chart_options.ex:347
+#: lib/lotus/web/live/queries/chart_options.ex:348
 #, elixir-autogen, elixir-format
 msgid "Small multiples"
 msgstr ""
@@ -3327,75 +3327,75 @@ msgstr ""
 msgid "Smooth lines"
 msgstr ""
 
-#: lib/lotus/web/live/queries/chart_options.ex:545
-#: lib/lotus/web/live/queries/chart_options.ex:553
+#: lib/lotus/web/live/queries/chart_options.ex:546
+#: lib/lotus/web/live/queries/chart_options.ex:554
 #: lib/lotus/web/live/queries/results_component.ex:312
 #, elixir-autogen, elixir-format
 msgid "Stacked"
 msgstr ""
 
-#: lib/lotus/web/live/queries/chart_options.ex:547
-#: lib/lotus/web/live/queries/chart_options.ex:555
+#: lib/lotus/web/live/queries/chart_options.ex:548
+#: lib/lotus/web/live/queries/chart_options.ex:556
 #, elixir-autogen, elixir-format
 msgid "Stacked to 100%"
 msgstr ""
 
-#: lib/lotus/web/live/queries/chart_options.ex:242
+#: lib/lotus/web/live/queries/chart_options.ex:243
 #, elixir-autogen, elixir-format
 msgid "Start the axis at zero"
 msgstr ""
 
-#: lib/lotus/web/live/queries/chart_options.ex:242
+#: lib/lotus/web/live/queries/chart_options.ex:243
 #, elixir-autogen, elixir-format
 msgid "Start the bars' axis at zero"
 msgstr ""
 
-#: lib/lotus/web/live/queries/chart_options.ex:249
+#: lib/lotus/web/live/queries/chart_options.ex:250
 #, elixir-autogen, elixir-format
 msgid "Start the line's axis at zero"
 msgstr ""
 
-#: lib/lotus/web/live/queries/chart_options.ex:374
+#: lib/lotus/web/live/queries/chart_options.ex:375
 #, elixir-autogen, elixir-format
 msgid "Subtitle"
 msgstr ""
 
-#: lib/lotus/web/charts.ex:482
+#: lib/lotus/web/charts.ex:510
 #, elixir-autogen, elixir-format
 msgid "The chart could not be drawn: %{reason}"
 msgstr ""
 
-#: lib/lotus/web/live/queries/chart_options.ex:498
+#: lib/lotus/web/live/queries/chart_options.ex:499
 #, elixir-autogen, elixir-format
 msgid "Values' format"
 msgstr ""
 
-#: lib/lotus/web/live/queries/chart_options.ex:504
+#: lib/lotus/web/live/queries/chart_options.ex:505
 #, elixir-autogen, elixir-format
 msgid "Whole (1,234,568)"
 msgstr ""
 
-#: lib/lotus/web/live/queries/chart_options.ex:372
+#: lib/lotus/web/live/queries/chart_options.ex:373
 #, elixir-autogen, elixir-format
 msgid "Words"
 msgstr ""
 
-#: lib/lotus/web/live/queries/chart_options.ex:329
+#: lib/lotus/web/live/queries/chart_options.ex:330
 #, elixir-autogen, elixir-format
 msgid "e.g. 5000"
 msgstr ""
 
-#: lib/lotus/web/live/queries/chart_options.ex:389
+#: lib/lotus/web/live/queries/chart_options.ex:390
 #, elixir-autogen, elixir-format
 msgid "e.g. Billing, updated daily"
 msgstr ""
 
-#: lib/lotus/web/live/queries/chart_options.ex:339
+#: lib/lotus/web/live/queries/chart_options.ex:340
 #, elixir-autogen, elixir-format
 msgid "e.g. Goal"
 msgstr ""
 
-#: lib/lotus/web/live/queries/chart_options.ex:379
+#: lib/lotus/web/live/queries/chart_options.ex:380
 #, elixir-autogen, elixir-format
 msgid "e.g. Monthly revenue by channel"
 msgstr ""
@@ -3410,12 +3410,12 @@ msgstr ""
 msgid "A state's code (CA), FIPS number (06) or name"
 msgstr ""
 
-#: lib/lotus/web/charts.ex:117
+#: lib/lotus/web/charts.ex:119
 #, elixir-autogen, elixir-format
 msgid "Bubble Map"
 msgstr ""
 
-#: lib/lotus/web/live/queries/chart_options.ex:289
+#: lib/lotus/web/live/queries/chart_options.ex:290
 #, elixir-autogen, elixir-format
 msgid "Callouts"
 msgstr ""
@@ -3425,39 +3425,39 @@ msgstr ""
 msgid "Colors each region"
 msgstr ""
 
-#: lib/lotus/web/charts.ex:803
+#: lib/lotus/web/charts.ex:836
 #, elixir-autogen, elixir-format
 msgid "Highest: %{value}"
 msgstr ""
 
-#: lib/lotus/web/charts.ex:808
+#: lib/lotus/web/charts.ex:841
 #, elixir-autogen, elixir-format
 msgid "Lowest: %{value}"
 msgstr ""
 
-#: lib/lotus/web/charts.ex:116
+#: lib/lotus/web/charts.ex:118
 #: lib/lotus/web/live/dashboards/card_settings_drawer.ex:272
 #: lib/lotus/web/live/queries/visualization_settings_component.ex:832
 #, elixir-autogen, elixir-format
 msgid "Map"
 msgstr ""
 
-#: lib/lotus/web/charts.ex:97
+#: lib/lotus/web/charts.ex:99
 #, elixir-autogen, elixir-format
 msgid "Maps"
 msgstr ""
 
-#: lib/lotus/web/live/queries/chart_options.ex:290
+#: lib/lotus/web/live/queries/chart_options.ex:291
 #, elixir-autogen, elixir-format
 msgid "Mark the highest value"
 msgstr ""
 
-#: lib/lotus/web/live/queries/chart_options.ex:291
+#: lib/lotus/web/live/queries/chart_options.ex:292
 #, elixir-autogen, elixir-format
 msgid "Mark the lowest value"
 msgstr ""
 
-#: lib/lotus/web/live/queries/chart_options.ex:255
+#: lib/lotus/web/live/queries/chart_options.ex:256
 #, elixir-autogen, elixir-format
 msgid "More fields to show on hover"
 msgstr ""
@@ -3468,7 +3468,7 @@ msgstr ""
 msgid "Region Field"
 msgstr ""
 
-#: lib/lotus/web/live/dashboards/card_component.ex:339
+#: lib/lotus/web/live/dashboards/card_component.ex:341
 #, elixir-autogen, elixir-format
 msgid "Save as PNG"
 msgstr ""
@@ -3478,7 +3478,7 @@ msgstr ""
 msgid "Select Region and Value fields to draw the map."
 msgstr ""
 
-#: lib/lotus/web/live/queries/chart_options.ex:294
+#: lib/lotus/web/live/queries/chart_options.ex:295
 #, elixir-autogen, elixir-format
 msgid "Shade a range of the horizontal axis: dates as 2026-03-01, categories by name."
 msgstr ""
@@ -3488,7 +3488,7 @@ msgstr ""
 msgid "Sizes each circle"
 msgstr ""
 
-#: lib/lotus/web/live/queries/chart_options.ex:254
+#: lib/lotus/web/live/queries/chart_options.ex:255
 #, elixir-autogen, elixir-format
 msgid "Tooltip"
 msgstr ""
@@ -3505,7 +3505,7 @@ msgstr ""
 msgid "World (countries)"
 msgstr ""
 
-#: lib/lotus/web/live/queries/chart_options.ex:312
+#: lib/lotus/web/live/queries/chart_options.ex:313
 #, elixir-autogen, elixir-format
 msgid "e.g. Holiday sale"
 msgstr ""
@@ -3520,12 +3520,12 @@ msgstr ""
 msgid "Beside the bars"
 msgstr ""
 
-#: lib/lotus/web/live/queries/chart_options.ex:525
+#: lib/lotus/web/live/queries/chart_options.ex:526
 #, elixir-autogen, elixir-format
 msgid "Blue"
 msgstr ""
 
-#: lib/lotus/web/live/queries/chart_options.ex:539
+#: lib/lotus/web/live/queries/chart_options.ex:540
 #, elixir-autogen, elixir-format
 msgid "Colorblind-safe (Okabe–Ito)"
 msgstr ""
@@ -3541,7 +3541,7 @@ msgstr ""
 msgid "Decimals"
 msgstr ""
 
-#: lib/lotus/web/live/queries/chart_options.ex:538
+#: lib/lotus/web/live/queries/chart_options.ex:539
 #, elixir-autogen, elixir-format
 msgid "Default"
 msgstr ""
@@ -3556,12 +3556,12 @@ msgstr ""
 msgid "Fill under the line"
 msgstr ""
 
-#: lib/lotus/web/live/queries/chart_options.ex:529
+#: lib/lotus/web/live/queries/chart_options.ex:530
 #, elixir-autogen, elixir-format
 msgid "Gray"
 msgstr ""
 
-#: lib/lotus/web/live/queries/chart_options.ex:526
+#: lib/lotus/web/live/queries/chart_options.ex:527
 #, elixir-autogen, elixir-format
 msgid "Green"
 msgstr ""
@@ -3596,22 +3596,22 @@ msgstr ""
 msgid "One color"
 msgstr ""
 
-#: lib/lotus/web/live/queries/chart_options.ex:527
+#: lib/lotus/web/live/queries/chart_options.ex:528
 #, elixir-autogen, elixir-format
 msgid "Orange"
 msgstr ""
 
-#: lib/lotus/web/live/queries/chart_options.ex:528
+#: lib/lotus/web/live/queries/chart_options.ex:529
 #, elixir-autogen, elixir-format
 msgid "Purple"
 msgstr ""
 
-#: lib/lotus/web/live/queries/chart_options.ex:531
+#: lib/lotus/web/live/queries/chart_options.ex:532
 #, elixir-autogen, elixir-format
 msgid "Red to blue, through a neutral"
 msgstr ""
 
-#: lib/lotus/web/live/queries/chart_options.ex:532
+#: lib/lotus/web/live/queries/chart_options.ex:533
 #, elixir-autogen, elixir-format
 msgid "Red to green, through a neutral"
 msgstr ""
@@ -3632,7 +3632,7 @@ msgstr ""
 msgid "Values"
 msgstr ""
 
-#: lib/lotus/web/live/queries/chart_options.ex:530
+#: lib/lotus/web/live/queries/chart_options.ex:531
 #, elixir-autogen, elixir-format
 msgid "Viridis (many hues)"
 msgstr ""
@@ -3642,52 +3642,52 @@ msgstr ""
 msgid "Write the last value"
 msgstr ""
 
-#: lib/lotus/web/live/queries/chart_options.ex:517
+#: lib/lotus/web/live/queries/chart_options.ex:518
 #, elixir-autogen, elixir-format
 msgid "A small history of the series"
 msgstr ""
 
-#: lib/lotus/web/live/queries/chart_options.ex:270
+#: lib/lotus/web/live/queries/chart_options.ex:271
 #, elixir-autogen, elixir-format
 msgid "And from the series"
 msgstr ""
 
-#: lib/lotus/web/live/queries/chart_options.ex:222
+#: lib/lotus/web/live/queries/chart_options.ex:223
 #, elixir-autogen, elixir-format
 msgid "Animate changes"
 msgstr ""
 
-#: lib/lotus/web/live/queries/chart_options.ex:514
+#: lib/lotus/web/live/queries/chart_options.ex:515
 #, elixir-autogen, elixir-format
 msgid "Change from the point before"
 msgstr ""
 
-#: lib/lotus/web/live/queries/chart_options.ex:516
+#: lib/lotus/web/live/queries/chart_options.ex:517
 #, elixir-autogen, elixir-format
 msgid "Rank"
 msgstr ""
 
-#: lib/lotus/web/live/queries/chart_options.ex:515
+#: lib/lotus/web/live/queries/chart_options.ex:516
 #, elixir-autogen, elixir-format
 msgid "Share of the stack or of the total"
 msgstr ""
 
-#: lib/lotus/web/live/dashboards/card_component.ex:112
+#: lib/lotus/web/live/dashboards/card_component.ex:113
 #, elixir-autogen, elixir-format
 msgid "Maximize"
 msgstr ""
 
-#: lib/lotus/web/live/queries/chart_options.ex:229
+#: lib/lotus/web/live/queries/chart_options.ex:230
 #, elixir-autogen, elixir-format
 msgid "Data table"
 msgstr ""
 
-#: lib/lotus/web/live/queries/chart_options.ex:232
+#: lib/lotus/web/live/queries/chart_options.ex:233
 #, elixir-autogen, elixir-format
 msgid "In the chart's place"
 msgstr ""
 
-#: lib/lotus/web/live/queries/chart_options.ex:233
+#: lib/lotus/web/live/queries/chart_options.ex:234
 #, elixir-autogen, elixir-format
 msgid "Under the chart"
 msgstr ""
@@ -3697,7 +3697,7 @@ msgstr ""
 msgid "All dashboards"
 msgstr ""
 
-#: lib/lotus/web/live/dashboards/card_component.ex:624
+#: lib/lotus/web/live/dashboards/card_component.ex:628
 #: lib/lotus/web/live/dashboards/components.ex:52
 #, elixir-autogen, elixir-format
 msgid "Reading the data…"
@@ -3736,17 +3736,17 @@ msgstr ""
 msgid "Share"
 msgstr ""
 
-#: lib/lotus/web/live/dashboards/card_component.ex:315
+#: lib/lotus/web/live/dashboards/card_component.ex:317
 #, elixir-autogen, elixir-format
 msgid "More"
 msgstr ""
 
-#: lib/lotus/web/live/dashboards/card_component.ex:347
+#: lib/lotus/web/live/dashboards/card_component.ex:349
 #, elixir-autogen, elixir-format
 msgid "Open the query"
 msgstr ""
 
-#: lib/lotus/web/live/dashboards/card_component.ex:388
+#: lib/lotus/web/live/dashboards/card_component.ex:390
 #, elixir-autogen, elixir-format
 msgid "Remove from dashboard"
 msgstr ""
@@ -3758,35 +3758,35 @@ msgid_plural "refreshes every %{count} hours"
 msgstr[0] ""
 msgstr[1] ""
 
-#: lib/lotus/web/live/dashboards/card_component.ex:62
+#: lib/lotus/web/live/dashboards/card_component.ex:63
 #, elixir-autogen, elixir-format
 msgid "card: Alt and the arrow keys move it, with Shift resize it"
 msgstr ""
 
-#: lib/lotus/web/live/dashboards/card_component.ex:85
 #: lib/lotus/web/live/dashboards/card_component.ex:86
+#: lib/lotus/web/live/dashboards/card_component.ex:87
 #, elixir-autogen, elixir-format
 msgid "Starts folded or open"
 msgstr ""
 
-#: lib/lotus/web/live/dashboards/card_component.ex:85
 #: lib/lotus/web/live/dashboards/card_component.ex:86
+#: lib/lotus/web/live/dashboards/card_component.ex:87
 #, elixir-autogen, elixir-format
 msgid "Fold or open"
 msgstr ""
 
-#: lib/lotus/web/live/dashboards/card_component.ex:106
+#: lib/lotus/web/live/dashboards/card_component.ex:107
 #, elixir-autogen, elixir-format
 msgid "Starts folded"
 msgstr ""
 
-#: lib/lotus/web/live/dashboards/card_component.ex:351
-#: lib/lotus/web/live/dashboards/card_component.ex:352
+#: lib/lotus/web/live/dashboards/card_component.ex:353
+#: lib/lotus/web/live/dashboards/card_component.ex:354
 #, elixir-autogen, elixir-format
 msgid "Size"
 msgstr ""
 
-#: lib/lotus/web/live/dashboards/card_component.ex:363
+#: lib/lotus/web/live/dashboards/card_component.ex:365
 #, elixir-autogen, elixir-format
 msgid "%{count} of 12 columns"
 msgstr ""
@@ -3841,32 +3841,32 @@ msgstr ""
 msgid "Clear sort"
 msgstr ""
 
-#: lib/lotus/web/live/dashboards/card_component.ex:241
+#: lib/lotus/web/live/dashboards/card_component.ex:243
 #, elixir-autogen, elixir-format
 msgid "%{filter} sets"
 msgstr ""
 
-#: lib/lotus/web/live/dashboards/card_component.ex:248
+#: lib/lotus/web/live/dashboards/card_component.ex:250
 #, elixir-autogen, elixir-format
 msgid "Nothing in this card"
 msgstr ""
 
-#: lib/lotus/web/live/dashboards/card_component.ex:226
+#: lib/lotus/web/live/dashboards/card_component.ex:228
 #, elixir-autogen, elixir-format
 msgid "Its query has no variables for a filter to set."
 msgstr ""
 
-#: lib/lotus/web/live/dashboards/card_component.ex:254
+#: lib/lotus/web/live/dashboards/card_component.ex:256
 #, elixir-autogen, elixir-format
 msgid "Its start and end set two variables; a choice here sets one."
 msgstr ""
 
-#: lib/lotus/web/live/dashboards/card_component.ex:260
+#: lib/lotus/web/live/dashboards/card_component.ex:262
 #, elixir-autogen, elixir-format
 msgid "A text shows the filter's value where it says %{name}."
 msgstr ""
 
-#: lib/lotus/web/live/dashboards/card_component.ex:266
+#: lib/lotus/web/live/dashboards/card_component.ex:268
 #, elixir-autogen, elixir-format
 msgid "A filter sets nothing in this card."
 msgstr ""
@@ -3894,7 +3894,7 @@ msgid_plural "%{count} cards"
 msgstr[0] ""
 msgstr[1] ""
 
-#: lib/lotus/web/pages/dashboard_editor_page.ex:1759
+#: lib/lotus/web/pages/dashboard_editor_page.ex:1769
 #, elixir-autogen, elixir-format
 msgid "is the name of another filter"
 msgstr ""
@@ -3905,7 +3905,7 @@ msgstr ""
 msgid "A line of the value by this field (a date) under the number"
 msgstr ""
 
-#: lib/lotus/web/live/dashboards/card_component.ex:532
+#: lib/lotus/web/live/dashboards/card_component.ex:534
 #, elixir-autogen, elixir-format
 msgid "Click the chart to filter by %{filters}"
 msgstr ""
@@ -3921,12 +3921,12 @@ msgstr ""
 msgid "Duplicate"
 msgstr ""
 
-#: lib/lotus/web/pages/dashboard_editor_page.ex:922
+#: lib/lotus/web/pages/dashboard_editor_page.ex:932
 #, elixir-autogen, elixir-format
 msgid "A copy of the dashboard, to change on its own."
 msgstr ""
 
-#: lib/lotus/web/pages/dashboard_editor_page.ex:926
+#: lib/lotus/web/pages/dashboard_editor_page.ex:936
 #: lib/lotus/web/pages/queries_page.ex:894
 #, elixir-autogen, elixir-format
 msgid "The dashboard could not be copied."
@@ -3979,7 +3979,7 @@ msgstr ""
 msgid "Tab %{count}"
 msgstr ""
 
-#: lib/lotus/web/live/dashboards/card_component.ex:372
+#: lib/lotus/web/live/dashboards/card_component.ex:374
 #, elixir-autogen, elixir-format
 msgid "Move to"
 msgstr ""
@@ -4078,8 +4078,8 @@ msgstr[1] ""
 msgid "AI is enabled, but it needs the req_llm package. Add it to your app's dependencies and restart it:"
 msgstr ""
 
-#: lib/lotus/web/pages/public_dashboard_page.ex:304
-#: lib/lotus/web/pages/public_dashboard_page.ex:337
+#: lib/lotus/web/pages/public_dashboard_page.ex:314
+#: lib/lotus/web/pages/public_dashboard_page.ex:347
 #, elixir-autogen, elixir-format
 msgid "Dashboard Unavailable"
 msgstr ""
@@ -4089,7 +4089,7 @@ msgstr ""
 msgid "Diagram"
 msgstr ""
 
-#: lib/lotus/web/live/dashboards/card_component.ex:543
+#: lib/lotus/web/live/dashboards/card_component.ex:545
 #: lib/lotus/web/live/dashboards/card_settings_drawer.ex:634
 #, elixir-autogen, elixir-format
 msgid "Lotus Pro"
@@ -4130,12 +4130,12 @@ msgstr ""
 msgid "The tables of this source could not be read."
 msgstr ""
 
-#: lib/lotus/web/live/dashboards/card_component.ex:564
+#: lib/lotus/web/live/dashboards/card_component.ex:566
 #, elixir-autogen, elixir-format
 msgid "This card needs Lotus Pro"
 msgstr ""
 
-#: lib/lotus/web/pages/public_dashboard_page.ex:338
+#: lib/lotus/web/pages/public_dashboard_page.ex:348
 #, elixir-autogen, elixir-format
 msgid "This dashboard is not available"
 msgstr ""
@@ -5481,12 +5481,12 @@ msgstr ""
 msgid "The test was not sent: %{reason}"
 msgstr ""
 
-#: lib/lotus/web/pages/public_dashboard_page.ex:321
+#: lib/lotus/web/pages/public_dashboard_page.ex:331
 #, elixir-autogen, elixir-format
 msgid "This dashboard is protected"
 msgstr ""
 
-#: lib/lotus/web/pages/public_dashboard_page.ex:288
+#: lib/lotus/web/pages/public_dashboard_page.ex:298
 #, elixir-autogen, elixir-format
 msgid "Continue"
 msgstr ""
@@ -5611,13 +5611,13 @@ msgstr ""
 msgid "Last %{count}"
 msgstr ""
 
-#: lib/lotus/web/live/dashboards/card_component.ex:98
+#: lib/lotus/web/live/dashboards/card_component.ex:99
 #: lib/lotus/web/live/dashboards/card_settings_drawer.ex:406
 #, elixir-autogen, elixir-format
 msgid "Live"
 msgstr ""
 
-#: lib/lotus/web/live/dashboards/card_component.ex:97
+#: lib/lotus/web/live/dashboards/card_component.ex:98
 #, elixir-autogen, elixir-format
 msgid "Live: new rows every %{seconds} seconds"
 msgstr ""
@@ -6026,128 +6026,128 @@ msgstr ""
 msgid "You don't have permission to change data"
 msgstr ""
 
-#: lib/lotus/web/charts.ex:216
+#: lib/lotus/web/charts.ex:218
 #, elixir-autogen, elixir-format
 msgid "100 unless given"
 msgstr ""
 
-#: lib/lotus/web/charts.ex:171
+#: lib/lotus/web/charts.ex:173
 #, elixir-autogen, elixir-format
 msgid "A bar for each task"
 msgstr ""
 
-#: lib/lotus/web/charts.ex:190
+#: lib/lotus/web/charts.ex:192
 #, elixir-autogen, elixir-format
 msgid "A box for each category"
 msgstr ""
 
-#: lib/lotus/web/charts.ex:180
+#: lib/lotus/web/charts.ex:182
 #, elixir-autogen, elixir-format
 msgid "A candle for each day"
 msgstr ""
 
-#: lib/lotus/web/charts.ex:172
+#: lib/lotus/web/charts.ex:174
 #, elixir-autogen, elixir-format
 msgid "A date, a time or a number"
 msgstr ""
 
-#: lib/lotus/web/charts.ex:213
+#: lib/lotus/web/charts.ex:215
 #, elixir-autogen, elixir-format
 msgid "A ring for each category"
 msgstr ""
 
-#: lib/lotus/web/charts.ex:207
+#: lib/lotus/web/charts.ex:209
 #, elixir-autogen, elixir-format
 msgid "A shape for each"
 msgstr ""
 
-#: lib/lotus/web/charts.ex:205
+#: lib/lotus/web/charts.ex:207
 #, elixir-autogen, elixir-format
 msgid "A spoke for each category"
 msgstr ""
 
-#: lib/lotus/web/charts.ex:197
+#: lib/lotus/web/charts.ex:199
 #, elixir-autogen, elixir-format
 msgid "A tile for each name"
 msgstr ""
 
-#: lib/lotus/web/charts.ex:125
+#: lib/lotus/web/charts.ex:127
 #, elixir-autogen, elixir-format
 msgid "Box Plot"
 msgstr ""
 
-#: lib/lotus/web/charts.ex:124
+#: lib/lotus/web/charts.ex:126
 #, elixir-autogen, elixir-format
 msgid "Candlestick"
 msgstr ""
 
-#: lib/lotus/web/charts.ex:190
-#: lib/lotus/web/charts.ex:213
+#: lib/lotus/web/charts.ex:192
+#: lib/lotus/web/charts.ex:215
 #, elixir-autogen, elixir-format
 msgid "Category Field"
 msgstr ""
 
-#: lib/lotus/web/charts.ex:184
+#: lib/lotus/web/charts.ex:186
 #, elixir-autogen, elixir-format
 msgid "Close Field"
 msgstr ""
 
-#: lib/lotus/web/charts.ex:180
+#: lib/lotus/web/charts.ex:182
 #, elixir-autogen, elixir-format
 msgid "Date Field"
 msgstr ""
 
-#: lib/lotus/web/charts.ex:173
+#: lib/lotus/web/charts.ex:175
 #, elixir-autogen, elixir-format
 msgid "End Field"
 msgstr ""
 
-#: lib/lotus/web/charts.ex:216
+#: lib/lotus/web/charts.ex:218
 #, elixir-autogen, elixir-format
 msgid "Full Ring"
 msgstr ""
 
-#: lib/lotus/web/charts.ex:199
+#: lib/lotus/web/charts.ex:201
 #, elixir-autogen, elixir-format
 msgid "Group Field"
 msgstr ""
 
-#: lib/lotus/web/charts.ex:182
+#: lib/lotus/web/charts.ex:184
 #, elixir-autogen, elixir-format
 msgid "High Field"
 msgstr ""
 
-#: lib/lotus/web/charts.ex:199
+#: lib/lotus/web/charts.ex:201
 #, elixir-autogen, elixir-format
 msgid "Keeps its tiles together"
 msgstr ""
 
-#: lib/lotus/web/charts.ex:183
+#: lib/lotus/web/charts.ex:185
 #, elixir-autogen, elixir-format
 msgid "Low Field"
 msgstr ""
 
-#: lib/lotus/web/charts.ex:197
+#: lib/lotus/web/charts.ex:199
 #, elixir-autogen, elixir-format
 msgid "Name Field"
 msgstr ""
 
-#: lib/lotus/web/charts.ex:181
+#: lib/lotus/web/charts.ex:183
 #, elixir-autogen, elixir-format
 msgid "Open Field"
 msgstr ""
 
-#: lib/lotus/web/charts.ex:127
+#: lib/lotus/web/charts.ex:129
 #, elixir-autogen, elixir-format
 msgid "Radar"
 msgstr ""
 
-#: lib/lotus/web/charts.ex:96
+#: lib/lotus/web/charts.ex:98
 #, elixir-autogen, elixir-format
 msgid "Radial"
 msgstr ""
 
-#: lib/lotus/web/charts.ex:128
+#: lib/lotus/web/charts.ex:130
 #, elixir-autogen, elixir-format
 msgid "Radial Bars"
 msgstr ""
@@ -6162,42 +6162,42 @@ msgstr ""
 msgid "Show outliers"
 msgstr ""
 
-#: lib/lotus/web/charts.ex:198
+#: lib/lotus/web/charts.ex:200
 #, elixir-autogen, elixir-format
 msgid "Sizes each tile"
 msgstr ""
 
-#: lib/lotus/web/charts.ex:205
+#: lib/lotus/web/charts.ex:207
 #, elixir-autogen, elixir-format
 msgid "Spoke Field"
 msgstr ""
 
-#: lib/lotus/web/charts.ex:172
+#: lib/lotus/web/charts.ex:174
 #, elixir-autogen, elixir-format
 msgid "Start Field"
 msgstr ""
 
-#: lib/lotus/web/charts.ex:171
+#: lib/lotus/web/charts.ex:173
 #, elixir-autogen, elixir-format
 msgid "Task Field"
 msgstr ""
 
-#: lib/lotus/web/charts.ex:191
+#: lib/lotus/web/charts.ex:193
 #, elixir-autogen, elixir-format
 msgid "The numbers of each category"
 msgstr ""
 
-#: lib/lotus/web/charts.ex:93
+#: lib/lotus/web/charts.ex:95
 #, elixir-autogen, elixir-format
 msgid "Time"
 msgstr ""
 
-#: lib/lotus/web/charts.ex:123
+#: lib/lotus/web/charts.ex:125
 #, elixir-autogen, elixir-format
 msgid "Timeline"
 msgstr ""
 
-#: lib/lotus/web/charts.ex:126
+#: lib/lotus/web/charts.ex:128
 #, elixir-autogen, elixir-format
 msgid "Treemap"
 msgstr ""
@@ -6212,12 +6212,12 @@ msgstr ""
 msgid "After each value"
 msgstr ""
 
-#: lib/lotus/web/live/queries/chart_options.ex:507
+#: lib/lotus/web/live/queries/chart_options.ex:508
 #, elixir-autogen, elixir-format
 msgid "Bytes (1 KB = 1,024)"
 msgstr ""
 
-#: lib/lotus/web/live/queries/chart_options.ex:508
+#: lib/lotus/web/live/queries/chart_options.ex:509
 #, elixir-autogen, elixir-format
 msgid "Bytes, decimal (1 KB = 1,000)"
 msgstr ""
@@ -6250,4 +6250,9 @@ msgstr ""
 #: lib/lotus/web/live/queries/chart_options.ex:103
 #, elixir-autogen, elixir-format
 msgid "e.g. /s, ms, ×"
+msgstr ""
+
+#: lib/lotus/web/live/queries/chart_options.ex:216
+#, elixir-autogen, elixir-format
+msgid "Zoom with a drag"
 msgstr ""
