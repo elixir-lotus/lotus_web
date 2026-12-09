@@ -127,6 +127,14 @@
   *Radial* group. The query editor and a dashboard card's settings offer
   their fields.
 
+- **More of Fude 0.9 in the chart options.** Two formats, *Bytes* and
+  *Bytes, decimal*; *After each value*, words written after every value
+  (`/s`, `ms`); *Highlight*, the series that keep their colors while the
+  others turn gray; *Name the segments* of stacked bars; *Join the points
+  of each category* on a scatter or a bubble (dumbbells), and *Show
+  values* on them. A map takes a Color/Series Field: each region in its
+  category's color, shaded by its value.
+
 - **A byline from Lotus Pro in the lists** — each query and dashboard in the home page's lists (tiles and rows) shows the short line Lotus Pro gives about it, such as who made it (`Lotus.Web.Pro.byline/1`). Without Pro, nothing changes
 - **Lotus Pro's New menu items** — the header's New menu lists, after Query and Dashboard, what Lotus Pro lets the user create (its palette's `:create` items, with `:menu_label` and `:icon`): a workflow, an investigation
 - **Schedules of what an extension registers** — the schedule editor offers, beside queries and dashboards, the targets an extension registers (`Lotus.Schedules.Target`, such as Lotus Pro's workflows): a group of them in the picker, with what the viewer may schedule; `?target=<type>:<id>` opens a new schedule on one; a target may be an alert, as a query may. The Reports & alerts list names them, and step 1 of the editor says what they send ("or a workflow's output").

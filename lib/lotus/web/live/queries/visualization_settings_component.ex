@@ -877,7 +877,7 @@ defmodule Lotus.Web.Queries.VisualizationSettingsComponent do
           else: gettext("Sizes each circle") %>
       </p>
     </div>
-    <div :if={@chart_type == "bubble_map"}>
+    <div>
       <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
         <%= gettext("Color/Series Field") %> <span class="text-gray-400">(<%= gettext("optional") %>)</span>
       </label>
@@ -890,6 +890,9 @@ defmodule Lotus.Web.Queries.VisualizationSettingsComponent do
           <option value={col} selected={@config["series_field"] == col}><%= col %></option>
         <% end %>
       </select>
+      <p :if={@chart_type == "map"} class="mt-1 text-xs text-gray-500 dark:text-gray-400">
+        <%= gettext("A category for each region's color (a party, a leader); the value then shades it") %>
+      </p>
     </div>
     """
   end

@@ -668,6 +668,74 @@ defmodule Lotus.Web.ChartsTest do
       end
     end
 
+    test "bytes, decimal bytes, and words after each value" do
+      y = fn config -> wire(sales(), Map.merge(@bars, config))["scales"]["y"]["format"] end
+
+      assert y.(%{"number_format" => "bytes"}) == "bytes"
+      assert y.(%{"number_format" => "decimal_bytes", "suffix" => " /s "}) == "decimal_bytes|/s"
+      assert y.(%{"suffix" => "ms"}) =~ "ms"
+      refute y.(%{"suffix" => "  "})
+
+      assert Charts.build_config(Map.merge(@bars, %{"suffix" => "ms"}))["suffix"] == "ms"
+    end
+
+    test "a highlight keeps the series named, separated by commas" do
+      config = Map.merge(@bars, %{"series_field" => "channel", "highlight" => " Online , ,Foo"})
+      color = wire(sales(), config)["scales"]["color"]
+
+      assert color["highlight"] == ["Online"]
+      refute wire(sales(), Map.put(config, "highlight", " "))["scales"]["color"]["highlight"]
+    end
+
+    test "a stack's segments named by their series, only when stacked" do
+      labels = fn config -> hd(wire(sales(), config)["layers"])["options"]["labels"] end
+      stack = Map.merge(@bars, %{"series_field" => "channel", "series_labels" => "true"})
+
+      assert labels.(stack) == "series"
+      assert labels.(Map.put(stack, "chart_type", "horizontal_bar")) == "series"
+      assert labels.(Map.put(stack, "stack", "grouped")) == nil
+      assert labels.(Map.delete(stack, "series_field")) == nil
+    end
+
+    test "a scatter's points joined in each category, with their values" do
+      config = %{
+        "chart_type" => "scatter",
+        "x_field" => "revenue",
+        "y_field" => "region",
+        "series_field" => "channel"
+      }
+
+      options = fn config -> hd(wire(sales(), config)["layers"])["options"] end
+
+      assert options.(config) == %{}
+
+      assert options.(Map.merge(config, %{"connect" => "true", "show_values" => "true"})) ==
+               %{"connect" => true, "labels" => true}
+
+      # The category on y: the format goes to the numbers, on x.
+      scales = wire(sales(), Map.put(config, "number_format", "decimal_bytes"))["scales"]
+      assert scales["x"]["format"] == "decimal_bytes"
+      refute scales["y"]["format"]
+    end
+
+    test "a map colored by a category is shaded by its value" do
+      leads = result(["state", "leader", "lead"], [["CA", "A", 12], ["TX", "B", 8]])
+
+      config = %{
+        "chart_type" => "map",
+        "map" => "us-states",
+        "x_field" => "state",
+        "y_field" => "lead"
+      }
+
+      refute wire(leads, config)["scales"]["shade"]
+
+      shaded = Charts.build_config(Map.put(config, "series_field", "leader"))
+      scales = wire(leads, shaded)["scales"]
+      assert scales["shade"]
+      assert scales["color"]["type"] == "ordinal"
+    end
+
     test "a heatmap's values in its cells unless turned off" do
       config = %{
         "chart_type" => "heatmap",

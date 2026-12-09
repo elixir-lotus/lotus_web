@@ -79,6 +79,31 @@ defmodule Lotus.Web.Queries.ChartOptions do
           default={true}
           label={gettext("Show outliers")}
         />
+        <.switch
+          :if={"series_labels" in @keys and @series?}
+          config={@config}
+          prefix={@prefix}
+          key="series_labels"
+          label={gettext("Name the segments")}
+        />
+        <.switch
+          :if={"connect" in @keys}
+          config={@config}
+          prefix={@prefix}
+          key="connect"
+          label={gettext("Join the points of each category")}
+        />
+        <div :if={"suffix" in @keys}>
+          <label class="block text-xs text-gray-500 dark:text-gray-400 mb-1">{gettext("After each value")}</label>
+          <input
+            type="text"
+            maxlength="16"
+            name={name(@prefix, "suffix")}
+            value={@config["suffix"]}
+            placeholder={gettext("e.g. /s, ms, ×")}
+            class={@input}
+          />
+        </div>
       </section>
 
       <section :if={"color_scheme" in @keys} class="space-y-3">
@@ -103,6 +128,17 @@ defmodule Lotus.Web.Queries.ChartOptions do
         <% else %>
           <.choice config={@config} prefix={@prefix} key="color_scheme" label={gettext("Scheme")} input={@input} options={series_schemes()} />
         <% end %>
+        <div :if={"highlight" in @keys and @series?}>
+          <label class="block text-xs text-gray-500 dark:text-gray-400 mb-1">{gettext("Highlight")}</label>
+          <input
+            type="text"
+            name={name(@prefix, "highlight")}
+            value={@config["highlight"]}
+            placeholder={gettext("Series names, separated by commas")}
+            class={@input}
+          />
+          <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">{gettext("These keep their colors; the others are gray.")}</p>
+        </div>
       </section>
 
       <section :if={"funnel_colors" in @keys} class="space-y-3">
@@ -467,7 +503,9 @@ defmodule Lotus.Web.Queries.ChartOptions do
       {"number", gettext("Exact (1,234,567.8)")},
       {"integer", gettext("Whole (1,234,568)")},
       {"compact", gettext("Compact (1.2M)")},
-      {"percent", gettext("Percent (0.42 → 42%)")}
+      {"percent", gettext("Percent (0.42 → 42%)")},
+      {"bytes", gettext("Bytes (1 KB = 1,024)")},
+      {"decimal_bytes", gettext("Bytes, decimal (1 KB = 1,000)")}
     ] ++ if(currency?, do: [{"currency", gettext("Currency")}], else: [])
   end
 
