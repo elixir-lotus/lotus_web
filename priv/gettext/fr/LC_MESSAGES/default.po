@@ -3294,8 +3294,8 @@ msgstr "Séries"
 
 #: lib/lotus/web/live/queries/chart_options.ex:72
 #, elixir-autogen, elixir-format
-msgid "Show values on the bars"
-msgstr "Afficher les valeurs sur les barres"
+msgid "Show values"
+msgstr "Afficher les valeurs"
 
 #: lib/lotus/web/live/queries/chart_options.ex:508
 #: lib/lotus/web/live/queries/results_component.ex:312

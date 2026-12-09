@@ -69,7 +69,7 @@ defmodule Lotus.Web.Queries.ChartOptions do
           prefix={@prefix}
           key="show_values"
           default={Charts.show_values_default?(@type)}
-          label={gettext("Show values on the bars")}
+          label={gettext("Show values")}
         />
       </section>
 

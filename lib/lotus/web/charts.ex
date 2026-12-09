@@ -34,7 +34,8 @@ defmodule Lotus.Web.Charts do
         "currency" => "USD" (with "currency"),
         "y2_number_format" => ... (combo: the line's),
         "y_axis_zero" => boolean, "y2_axis_zero" => boolean,
-        "show_values" => boolean (the values on the marks),
+        "show_values" => boolean (the values on the marks: bars, pies, donuts,
+                                heatmaps, lines and areas),
         "stack" => "stacked" | "grouped" | "normalized" (bars and areas with a series),
         "sort" => "query" | "value_desc" | "value_asc" | "label" (bars),
         "smooth" => boolean (lines and areas),
@@ -203,7 +204,7 @@ defmodule Lotus.Web.Charts do
   The settings offer these, and `build_config/1` keeps them.
 
       iex> Lotus.Web.Charts.option_keys("pie")
-      ["number_format", "currency", "decimals", "color_scheme", "tooltip_fields", "subtitle", "source", "animate", "data_table"]
+      ["number_format", "currency", "decimals", "show_values", "color_scheme", "tooltip_fields", "subtitle", "source", "animate", "data_table"]
   """
   @spec option_keys(String.t() | nil) :: [String.t()]
   def option_keys("bar"),
@@ -224,7 +225,7 @@ defmodule Lotus.Web.Charts do
   def option_keys("line"),
     do:
       @format ++
-        ~w(y_axis_zero smooth) ++
+        ~w(show_values y_axis_zero smooth) ++
         @series_scheme ++
         @tooltip ++
         @tooltip_adds ++ @marks ++ @reference ++ @band ++ @facet ++ @words ++ @motion ++ @table
@@ -233,7 +234,7 @@ defmodule Lotus.Web.Charts do
   def option_keys("area"),
     do:
       @format ++
-        ~w(stack smooth) ++
+        ~w(show_values stack smooth) ++
         @series_scheme ++
         @tooltip ++
         @tooltip_adds ++ @marks ++ @reference ++ @band ++ @facet ++ @words ++ @motion ++ @table
@@ -256,9 +257,12 @@ defmodule Lotus.Web.Charts do
         ~w(smooth sparkline_area sparkline_points sparkline_value) ++ @words ++ @motion ++ @table
 
   def option_keys(type) when type in ~w(pie donut),
-    do: @format ++ @series_scheme ++ @tooltip ++ @words ++ @motion ++ @table
+    do: @format ++ ["show_values"] ++ @series_scheme ++ @tooltip ++ @words ++ @motion ++ @table
 
-  def option_keys(type) when type in ~w(heatmap map),
+  def option_keys("heatmap"),
+    do: @format ++ ["show_values"] ++ @value_scheme ++ @tooltip ++ @words ++ @motion ++ @table
+
+  def option_keys("map"),
     do: @format ++ @value_scheme ++ @tooltip ++ @words ++ @motion ++ @table
 
   def option_keys("bubble_map"),
@@ -276,12 +280,11 @@ defmodule Lotus.Web.Charts do
 
   @doc """
   Whether a chart type writes its values on its marks unless told not to.
-  Horizontal bars do: their values sit at the ends of the bars, where a
-  reader looks, and the labels do not crowd them. (Fude writes the values
-  of bars only, so far.)
+  Bars, pies, donuts and heatmaps do, where the values fit (Fude decides
+  which fit). A line or an area writes its last value only when asked.
   """
   @spec show_values_default?(String.t() | nil) :: boolean()
-  def show_values_default?(type), do: type == "horizontal_bar"
+  def show_values_default?(type), do: type in ~w(bar horizontal_bar pie donut heatmap)
 
   @doc """
   The `Fude.Chart` of a query result (`%{columns: [...], rows: [...]}`) and a
@@ -405,12 +408,17 @@ defmodule Lotus.Web.Charts do
   # would be all dots.
   defp build("line", data, c) do
     points = present(c["facet_field"]) == nil
-    Fude.line(data, cartesian(c) ++ [points: points] ++ curve(c) ++ tooltip(c) ++ words(c))
+
+    Fude.line(
+      data,
+      cartesian(c) ++ [points: points] ++ curve(c) ++ labels(c) ++ tooltip(c) ++ words(c)
+    )
   end
 
   defp build("area", data, c) do
     [x: x, y: y] ++ rest = cartesian(c)
-    Fude.area(data, [x: x, y: y ++ stack(c)] ++ rest ++ curve(c) ++ tooltip(c) ++ words(c))
+    opts = [x: x, y: y ++ stack(c)] ++ rest ++ curve(c) ++ labels(c)
+    Fude.area(data, opts ++ tooltip(c) ++ words(c))
   end
 
   defp build("scatter", data, c),
@@ -445,12 +453,14 @@ defmodule Lotus.Web.Charts do
     Fude.heatmap(
       data,
       [x: axis(c, "x_field", :x), y: axis(c, "y_field", :y), color: color] ++
-        tooltip(c) ++ words(c)
+        labels(c) ++ tooltip(c) ++ words(c)
     )
   end
 
-  defp build("pie", data, c), do: Fude.pie(data, slices(c) ++ tooltip(c) ++ words(c))
-  defp build("donut", data, c), do: Fude.donut(data, slices(c) ++ tooltip(c) ++ words(c))
+  defp build("pie", data, c), do: Fude.pie(data, slices(c) ++ labels(c) ++ tooltip(c) ++ words(c))
+
+  defp build("donut", data, c),
+    do: Fude.donut(data, slices(c) ++ labels(c) ++ tooltip(c) ++ words(c))
 
   # A region of the map for each row, by its code or name (x_field), colored
   # by its value (y_field).
@@ -765,8 +775,15 @@ defmodule Lotus.Web.Charts do
     if on?(c["animate"], true), do: words, else: words ++ [animate: false]
   end
 
+  # On by default: Fude's own labels, those that fit. Turned on where they
+  # are off by default (lines and areas): the last value.
   defp labels(c) do
-    [labels: on?(c["show_values"], show_values_default?(c["chart_type"]))]
+    default = show_values_default?(c["chart_type"])
+
+    case {on?(c["show_values"], default), default} do
+      {same, same} -> []
+      {on, _default} -> [labels: on]
+    end
   end
 
   defp curve(c), do: if(on?(c["smooth"], false), do: [curve: :monotone], else: [])

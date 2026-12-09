@@ -4,6 +4,14 @@
 
 ### Breaking Changes
 
+- **Charts need Fude 0.9** (`{:fude, "~> 0.9"}`). Fude 0.9 writes values
+  on the marks where they fit: bars, stacks, pie and donut slices,
+  heatmap cells. *Show values* is now offered for bars, horizontal bars,
+  pies, donuts, heatmaps, lines and areas. It is on by default where Fude
+  labels the marks; turn it off to keep a chart as it was. On a line or
+  an area it writes the last value. Vertical bars now show their values
+  by default, as horizontal bars did.
+
 - **The AI assistant needs `req_llm` in your deps** (#182). Lotus made it
   an optional dependency (elixir-lotus/lotus#298), and Lotus Web lists it
   as optional too. A host that uses AI adds `{:req_llm, "~> 1.29"}`.

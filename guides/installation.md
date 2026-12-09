@@ -340,6 +340,17 @@ is tracking against the hashes of the running build, and issues a full-page
 redirect when they differ, so the tab picks up the new bundle instead of
 running old JavaScript against new server code.
 
+### Compressing the socket
+
+A chart sends its data over the LiveView socket. Those messages compress
+well (a chart to a quarter of its size or less), so turn on compression on
+your endpoint's socket, if your proxies pass compressed WebSocket messages:
+
+```elixir
+socket "/live", Phoenix.LiveView.Socket,
+  websocket: [connect_info: [session: @session_options], compress: true]
+```
+
 ## Content Security Policy (CSP)
 
 If your application sets a `Content-Security-Policy` header (via `:put_secure_browser_headers`
