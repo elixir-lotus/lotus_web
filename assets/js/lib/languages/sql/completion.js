@@ -357,12 +357,15 @@ export class SqlCompletion {
     };
   }
 
+  // Below every column: a column is what a statement names most, and a
+  // function shares its first letters with many ("sta" is `status` and
+  // `statement_timestamp`).
   getFunctionCompletions() {
     return this.config.functions.map((func) => ({
       label: func.name,
       type: "function",
       detail: func.detail,
-      boost: 8,
+      boost: 3,
       insertText:
         func.args === ""
           ? func.name

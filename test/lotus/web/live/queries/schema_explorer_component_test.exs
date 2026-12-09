@@ -26,4 +26,11 @@ defmodule Lotus.Web.Queries.SchemaExplorerComponentTest do
 
     refute has_element?(live, "[data-references]")
   end
+
+  test "the column count is printed once" do
+    html = open_table("test_users") |> render()
+
+    [count] = Regex.run(~r/(\d+) columns?\b/, html, capture: :all_but_first)
+    refute html =~ ~r/\b#{count}\s+#{count} columns?\b/
+  end
 end

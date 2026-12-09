@@ -237,6 +237,23 @@ describe("SqlCompletion", () => {
     expect(complete("select 'c.|' from customers c")).toBeNull();
   });
 
+  it("ranks the statement's columns above functions", () => {
+    const options = complete("select sta| from orders").options;
+    const boost = (type) => options.filter((o) => o.type === type).map((o) => o.boost);
+    const status = options.find((o) => o.label === "status");
+
+    expect(boost("function").length).toBeGreaterThan(0);
+    expect(status.boost).toBeGreaterThan(Math.max(...boost("function")));
+  });
+
+  it("ranks every column above functions, qualified or not", () => {
+    const options = complete("select | from orders o join customers c on c.id = o.customer_id").options;
+    const columns = options.filter((o) => o.type === "property").map((o) => o.boost);
+    const functions = options.filter((o) => o.type === "function").map((o) => o.boost);
+
+    expect(Math.min(...columns)).toBeGreaterThan(Math.max(...functions));
+  });
+
   it("does not offer columns while a keyword is being typed", () => {
     expect(complete("select * fro|")).toBeNull();
   });
