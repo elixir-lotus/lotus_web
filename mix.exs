@@ -38,15 +38,28 @@ defmodule Lotus.Web.MixProject do
   defp elixirc_paths(:test), do: ["lib", "test/support"]
   defp elixirc_paths(_), do: ["lib"]
 
-  # The dev adapters (lotus_clickhouse, lotus_elasticsearch) take Lotus from
-  # their main branch, so in development Lotus Web overrides it. Hex refuses
-  # to build a package with an override, so publish with
-  # `HEX_PUBLISH=1 mix release`, which leaves the override out. Remove
-  # this once the adapters require Lotus 2.0 from Hex.
+  # The dev adapters take Lotus from their main branch, so in development
+  # Lotus Web overrides it. Hex refuses to publish a package with an
+  # override, so `HEX_PUBLISH=1 mix release` leaves out the override and the
+  # dev adapters, which are not in the package. Remove this once the
+  # adapters require Lotus 2.0 from Hex.
+  @publishing System.get_env("HEX_PUBLISH") == "1"
+
   defp lotus_dep do
-    if System.get_env("HEX_PUBLISH") == "1",
+    if @publishing,
       do: {:lotus, "~> 2.0"},
       else: {:lotus, "~> 2.0", override: true}
+  end
+
+  defp dev_adapters do
+    if @publishing,
+      do: [],
+      else: [
+        # Over HTTPS: the v2 branch's workflow fetches the dev deps with no SSH key.
+        {:lotus_clickhouse, github: "elixir-lotus/lotus_clickhouse", branch: "main", only: :dev},
+        {:lotus_elasticsearch,
+         github: "elixir-lotus/lotus_elasticsearch", branch: "main", only: :dev}
+      ]
   end
 
   defp deps do
@@ -73,10 +86,6 @@ defmodule Lotus.Web.MixProject do
       {:sake, "~> 0.7", optional: true},
       # The AI assistant. Optional, as in Lotus: a host that uses AI adds it.
       {:req_llm, "~> 1.29", optional: true},
-      # Over HTTPS: the v2 branch's workflow fetches the dev deps with no SSH key.
-      {:lotus_clickhouse, github: "elixir-lotus/lotus_clickhouse", branch: "main", only: :dev},
-      {:lotus_elasticsearch,
-       github: "elixir-lotus/lotus_elasticsearch", branch: "main", only: :dev},
 
       # Databases
       {:postgrex, "~> 0.20", only: [:dev, :test]},
@@ -98,7 +107,7 @@ defmodule Lotus.Web.MixProject do
       {:credo, "~> 1.7", only: [:dev, :test], runtime: false},
       {:dialyxir, "~> 1.4", only: [:dev, :test], runtime: false},
       {:ex_doc, "~> 0.38", only: [:dev, :test], runtime: false}
-    ]
+    ] ++ dev_adapters()
   end
 
   # Fude's maps (the world's countries, the US states), served by
