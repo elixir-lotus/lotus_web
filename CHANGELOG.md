@@ -1,6 +1,26 @@
 # Changelog
 
-## [Unreleased]
+## [2.0.0] - 2026-12-14
+
+Lotus Web 2.0 sends reports and alerts: with `features: [:schedules]`, a
+"Reports & alerts" tab schedules a query or a dashboard to email, Slack or a
+webhook, and an alert sends only when a result crosses a line. Dashboards get
+tabs, charts that filter the whole dashboard by a click or a drag, live cards,
+full screen for a wall or a TV, and duplicate; queries and dashboards are
+shown as galleries. Charts are drawn by Fude 0.9, with six new types and no
+`'unsafe-eval'` in the page's CSP. The AI assistant shows its work, and
+"Point at" asks about a row, a column or a line of SQL. The editor formats
+SQL, runs the selection, follows a foreign key and pins a result to compare,
+and the Elasticsearch editor matches the SQL one. Your app can translate the
+dashboard with its own Gettext. This release also closes several security
+gaps, among them pages that acted as the wrong user, schedules that ran what
+their author could not read, and dashboard cards that ran a query their
+viewer could not read.
+
+Upgrading: Lotus Web 2.0 requires Lotus 2.0. Run Lotus's v7 migration before
+you deploy, add `{:req_llm, "~> 1.29"}` if you use the AI assistant, and move
+to Sake 0.7 if you serve `Lotus.Web.MCP`. The
+[v2 upgrade guide](guides/upgrading-to-v2.md) lists every step.
 
 ### Breaking Changes
 
@@ -19,8 +39,8 @@
   which dependency to add, instead of failing on first use. Every AI
   control follows `Lotus.AI.enabled?/0`, asked on each render.
 
-- **`Lotus.Web.MCP` needs Sake 0.5**, as Lotus does. A host that serves
-  it changes its requirement to `{:sake, "~> 0.5"}`. A host on
+- **`Lotus.Web.MCP` needs Sake 0.7**, as Lotus does. A host that serves
+  it changes its requirement to `{:sake, "~> 0.7"}`. A host on
   `Sake.Tasks.Store.Ecto` with an existing `sake_tasks` table adds the
   new columns with `Sake.Tasks.Migration.add_execution/1`.
 

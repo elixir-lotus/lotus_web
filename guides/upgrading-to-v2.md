@@ -128,6 +128,22 @@ an explicit setting wins. You can delete it:
 
 Keep the block if it names callbacks of your own.
 
+`Lotus.Web.MCP` needs Sake 0.7, as Lotus does:
+
+```diff
+-      {:sake, "~> 0.4"},
++      {:sake, "~> 0.7"},
+```
+
+If your app keeps MCP tasks with `Sake.Tasks.Store.Ecto` and already has a
+`sake_tasks` table, add the columns Sake uses since 0.5 to recover a task's
+execution, in a migration:
+
+```elixir
+def up, do: Sake.Tasks.Migration.add_execution()
+def down, do: Sake.Tasks.Migration.remove_execution()
+```
+
 ---
 
 ## 6. Resolvers: new actions, `:manage_schedule` and `:write`
@@ -266,8 +282,8 @@ newer.
 2. Bump `lotus` and `lotus_web` to 2.0 (section 2).
 3. Add `req_llm` if you use AI (section 3).
 4. Remove `'unsafe-eval'` from the dashboard's CSP (section 4).
-5. Delete `config :lotus, :mcp` if it only names Lotus Web's callbacks
-   (section 5).
+5. If you serve MCP, move to Sake 0.7, and delete `config :lotus, :mcp` if
+   it only names Lotus Web's callbacks (section 5).
 6. If your resolver lists the actions it allows, decide about
    `:manage_schedule` and `:write` (section 6).
 7. Turn on `:schedules` and the scheduler if you want reports and alerts
