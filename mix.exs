@@ -2,7 +2,7 @@ defmodule Lotus.Web.MixProject do
   use Mix.Project
 
   @source_url "https://github.com/elixir-lotus/lotus_web"
-  @version "2.0.0-dev"
+  @version "2.0.0"
 
   def project do
     [
@@ -38,31 +38,39 @@ defmodule Lotus.Web.MixProject do
   defp elixirc_paths(:test), do: ["lib", "test/support"]
   defp elixirc_paths(_), do: ["lib"]
 
+  # The dev adapters (lotus_clickhouse, lotus_elasticsearch) take Lotus from
+  # their main branch, so in development Lotus Web overrides it. Hex refuses
+  # to build a package with an override, so publish with
+  # `HEX_PUBLISH=1 mix release`, which leaves the override out. Remove
+  # this once the adapters require Lotus 2.0 from Hex.
+  defp lotus_dep do
+    if System.get_env("HEX_PUBLISH") == "1",
+      do: {:lotus, "~> 2.0"},
+      else: {:lotus, "~> 2.0", override: true}
+  end
+
   defp deps do
     [
       {:phoenix, "~> 1.7"},
       {:phoenix_live_view, ">= 1.1.0 and < 1.3.0"},
       {:jumon, "~> 0.2"},
-      {:koyomi, "~> 0.2"},
-      {:erabi, "~> 0.2"},
-      {:kotoba, "~> 0.8"},
-      {:masu, "~> 0.7"},
+      {:koyomi, "~> 0.3"},
+      {:erabi, "~> 0.3"},
+      {:kotoba, "~> 0.10"},
+      {:masu, "~> 0.10"},
       # The charts.
       {:fude, "~> 0.9"},
       # The schema diagram.
-      {:hakushi, "~> 0.6"},
+      {:hakushi, "~> 0.7"},
       {:phoenix_html, "~> 4.0"},
       {:phoenix_ecto, "~> 4.5"},
       {:gettext, "~> 0.26 or ~> 1.0"},
       {:mdex, "~> 0.13"},
 
       # Lotus
-      # Temporarily on main, for Lotus.MCP.Host (elixir-lotus/lotus#343) and
-      # :list_content (elixir-lotus/lotus#376), until the next Lotus release. Hex refuses to publish a git dependency.
-      # Overridden because Lotus's main is 2.0.0-dev, which the adapters'
-      # `~> 1.3` doesn't match.
-      {:lotus, github: "elixir-lotus/lotus", branch: "main", override: true},
-      {:sake, "~> 0.5", optional: true},
+      # See lotus_dep/0.
+      lotus_dep(),
+      {:sake, "~> 0.7", optional: true},
       # The AI assistant. Optional, as in Lotus: a host that uses AI adds it.
       {:req_llm, "~> 1.29", optional: true},
       # Over HTTPS: the v2 branch's workflow fetches the dev deps with no SSH key.
@@ -121,8 +129,10 @@ defmodule Lotus.Web.MixProject do
       # compiles in this VM, Mix no longer finds the tasks of the Hex archive
       # (Elixir 1.20, Hex 2.5). hex.publish stays in this VM so that it can
       # read the two-factor code from the terminal.
+      # Run as `HEX_PUBLISH=1 mix release` (see lotus_dep/0). The asset build
+      # needs the override, so its child VM runs without HEX_PUBLISH.
       release: [
-        "cmd mix assets.build",
+        "cmd env -u HEX_PUBLISH mix assets.build",
         "hex.publish --yes",
         "cmd git tag v#{@version} -f",
         "cmd git push",

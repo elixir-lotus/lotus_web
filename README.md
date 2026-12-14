@@ -38,8 +38,8 @@ Lotus Web 1.0 tracks the Lotus core v1 adapter contract, so a data source no lon
 # mix.exs
 def deps do
   [
-    {:lotus, "~> 1.3"},
-    {:lotus_web, "~> 1.4"}
+    {:lotus, "~> 2.0"},
+    {:lotus_web, "~> 2.0"}
   ]
 end
 ```
@@ -367,6 +367,8 @@ config :lotus,
 
 | Lotus Web | Lotus | Elixir | Phoenix |
 |-----------|-------|--------|---------|
+| 2.0.x | 2.0.0 | 1.18+ | 1.7+ |
+| 1.4.x | 1.3.0 | 1.18+ | 1.7+ |
 | 1.3.x | 1.1.0 | 1.18+ | 1.7+ |
 | 1.2.x | 1.1.0 | 1.18+ | 1.7+ |
 | 1.1.x | 1.0.0 | 1.18+ | 1.7+ |

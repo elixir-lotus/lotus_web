@@ -6,12 +6,13 @@ This guide walks you through setting up LotusWeb in your Phoenix application.
 
 - **Elixir 1.18+** and **OTP 26+**
 - **Phoenix 1.7+** and **Phoenix LiveView 1.1 or 1.2**
-- **[Lotus 1.3+](https://hex.pm/packages/lotus)** configured in your application
+- **[Lotus 2.0+](https://hex.pm/packages/lotus)** configured in your application
 
 ### Version compatibility
 
 | Lotus Web    | Requires Lotus |
 |--------------|----------------|
+| 2.0.x        | 2.0+           |
 | 1.4.x        | 1.3+           |
 | 1.2.x, 1.3.x | 1.1+           |
 | 1.0.x, 1.1.x | 1.0+           |
@@ -28,8 +29,8 @@ Add `lotus` and `lotus_web` to your dependencies in `mix.exs`:
 ```elixir
 def deps do
   [
-    {:lotus, "~> 1.3"},
-    {:lotus_web, "~> 1.4"}
+    {:lotus, "~> 2.0"},
+    {:lotus_web, "~> 2.0"}
   ]
 end
 ```
