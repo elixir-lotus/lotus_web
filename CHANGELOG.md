@@ -1,5 +1,16 @@
 # Changelog
 
+## [Unreleased]
+
+### Security
+
+- **Lotus Web now requires Phoenix LiveView 1.1.36+ or 1.2.17+**
+  (`~> 1.1.36 or ~> 1.2.17`). Earlier 1.1 and 1.2 releases have
+  [CVE-2026-147458](https://osv.dev/vulnerability/EEF-CVE-2026-147458):
+  a page with swapped session and static tokens skips the `on_mount` hooks
+  of its `live_session`, and Lotus Web uses these hooks to check who the
+  user is.
+
 ## [2.0.0] - 2026-12-14
 
 Lotus Web 2.0 sends reports and alerts: with `features: [:schedules]`, a
