@@ -65,7 +65,7 @@ defmodule Lotus.Web.MixProject do
   defp deps do
     [
       {:phoenix, "~> 1.7"},
-      {:phoenix_live_view, ">= 1.1.0 and < 1.3.0"},
+      {:phoenix_live_view, "~> 1.1.36 or ~> 1.2.17"},
       {:jumon, "~> 0.2"},
       {:koyomi, "~> 0.3"},
       {:erabi, "~> 0.3"},

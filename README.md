@@ -379,7 +379,7 @@ config :lotus,
 | 0.11.x | 0.12.0+ | 1.17+ | 1.7+ |
 | 0.10.x | 0.11.0+ | 1.17+ | 1.7+ |
 
-Lotus Web requires Phoenix LiveView 1.1 or 1.2 (`>= 1.1.0 and < 1.3.0`; Lotus Web 1.3 also ran on 1.0) and OTP 26+. CI runs Elixir 1.18, 1.19 and 1.20 on OTP 27 and 29.
+Lotus Web requires Phoenix LiveView 1.1.36+ or 1.2.17+ (`~> 1.1.36 or ~> 1.2.17`; Lotus Web 1.3 also ran on 1.0) and OTP 26+. CI runs Elixir 1.18, 1.19 and 1.20 on OTP 27 and 29.
 
 ## Development
 
