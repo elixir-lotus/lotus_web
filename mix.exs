@@ -55,10 +55,8 @@ defmodule Lotus.Web.MixProject do
     if @publishing,
       do: [],
       else: [
-        # Over HTTPS: the v2 branch's workflow fetches the dev deps with no SSH key.
-        {:lotus_clickhouse, github: "elixir-lotus/lotus_clickhouse", branch: "main", only: :dev},
-        {:lotus_elasticsearch,
-         github: "elixir-lotus/lotus_elasticsearch", branch: "main", only: :dev}
+        {:lotus_clickhouse, "~> 0.3", only: :dev},
+        {:lotus_elasticsearch, "~> 0.3", only: :dev}
       ]
   end
 
