@@ -86,7 +86,7 @@ defmodule Lotus.Web.MixProject do
       {:req_llm, "~> 1.29", optional: true},
 
       # Databases
-      {:postgrex, "~> 0.20", only: [:dev, :test]},
+      {:postgrex, ">= 0.23.1 and < 1.0.0", only: [:dev, :test]},
       {:myxql, "~> 0.8", only: [:dev, :test]},
       {:ecto_ch, "~> 0.3", only: :dev},
       {:ecto_sqlite3, "~> 0.21", only: :dev},
